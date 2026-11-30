@@ -46,8 +46,16 @@ export const offerings: Offering[] = [
       "Architecture, stack, and a build plan you can act on",
     ],
     showcase: [
-      { name: "Wire Lens", note: "Internal engineering tool built at AYK Energy. Summary only." },
-      { name: "Wiretool", note: "Internal engineering tool built at AYK Energy. Summary only." },
+      {
+        name: "WireFlow",
+        note: "Battery rack wiring diagrams drawn from AutoCAD DXF. Built at AYK Energy.",
+        href: "https://dsarangi7.github.io/WireFlow/",
+      },
+      {
+        name: "Wirelens",
+        note: "Interactive 3D wiring guides for battery racks. Built at AYK Energy.",
+        href: "https://dsarangi7.github.io/Wirelens/",
+      },
       { name: "SOH Calculator", note: "A week of manual analysis down to minutes.", href: "/projects/soh-calculator" },
       { name: "BOM Engineering Workspace", note: "Excel to one governed BOM and ECN platform.", href: "/projects/bom-engineering-workspace" },
     ],

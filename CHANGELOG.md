@@ -1,8 +1,11 @@
 # Changelog
 
+## 2026-11-30 (WireFlow and Wirelens links)
+- The consulting offering on `/book` now links to the live WireFlow and Wirelens sites on GitHub Pages (both built at AYK Energy; AYK approved public links). Open in a new tab.
+
 ## 2026-11-30 (Booking: dot cat and /book)
 - Added a glowing dot-matrix cat between the AI Engineering Assistant and Multimodal Spectroscopic Systems case studies. Its dots fly in and assemble, the cat walks in from the left and sits on a "Let's hangout!" button. Original drawing in code; pauses off screen; reduced motion shows it already sitting.
-- New `/book` page with two offerings: SaaS for battery and energy providers (USD 300, 60 min; draws on Wire Lens and Wiretool, named as AYK tools at summary level only, plus the SOH Calculator and BOM workspace) and mentoring for careers in energy and AI (USD 49, 45 min).
+- New `/book` page with two offerings: SaaS for battery and energy providers (USD 300, 60 min; draws on WireFlow and Wirelens, plus the SOH Calculator and BOM workspace) and mentoring for careers in energy and AI (USD 49, 45 min).
 - Booking panel: timezone picker (detects the visitor's), month calendar of bookable days, and time slots converted from the host's working hours (`app/lib/booking.ts`). Hands off to Cal.com for payment once `calUsername` is set; until then it opens a prefilled email request.
 
 ## 2026-11-30 (Pedestrian signal animation)

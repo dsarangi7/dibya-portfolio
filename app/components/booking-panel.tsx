@@ -113,7 +113,17 @@ export function BookingPanel() {
                   <ul className="mt-3 grid gap-3 sm:grid-cols-2">
                     {o.showcase.map((s) => (
                       <li key={s.name} className="text-sm leading-6">
-                        {s.href ? (
+                        {s.href?.startsWith("http") ? (
+                          <a
+                            href={s.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="accent-link tap-target font-medium text-title"
+                          >
+                            {s.name} ↗
+                          </a>
+                        ) : s.href ? (
                           <Link href={s.href} onClick={(e) => e.stopPropagation()} className="accent-link tap-target font-medium text-title">
                             {s.name}
                           </Link>
