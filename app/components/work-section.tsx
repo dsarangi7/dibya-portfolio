@@ -3,6 +3,8 @@
 import { ProjectSummary } from "@/app/components/project-summary";
 import { Shell, SectionHeading } from "@/app/components/section-shell";
 import { SignalWalker } from "@/app/components/signal-walker";
+import { HangoutStage } from "@/app/components/hangout-stage";
+import { Fragment } from "react";
 import { featuredProjects } from "@/app/lib/portfolio";
 
 export function WorkSection() {
@@ -20,7 +22,11 @@ export function WorkSection() {
         </div>
       </div>
       {featuredProjects.map((project, index) => (
-        <ProjectSummary key={project.link} project={project} index={index} />
+        <Fragment key={project.link}>
+          {/* The booking cat sits between the AI assistant and the research case study. */}
+          {project.link === "/projects/multimodal-spectroscopic-systems" && <HangoutStage />}
+          <ProjectSummary project={project} index={index} />
+        </Fragment>
       ))}
     </Shell>
   );

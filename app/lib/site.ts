@@ -11,4 +11,5 @@ export const siteRoutes = [
   "/projects/bom-engineering-workspace",
   "/projects/ai-engineering-assistant",
   "/projects/multimodal-spectroscopic-systems",
+  "/book",
 ];

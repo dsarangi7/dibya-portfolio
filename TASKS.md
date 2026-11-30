@@ -89,3 +89,6 @@
 - [x] New battery-cell logo and matching favicon
 - [x] Interactive tech-stack bubble cluster in the Toolkit section
 - [x] Pedestrian-signal animation beside the Selected work heading
+- [x] Dot cat and "Let's hangout!" button; /book page with consulting and mentoring
+- [ ] Create Cal.com account, connect Stripe, add event types `saas-consulting` and `mentoring`, set `calUsername` in app/lib/booking.ts
+- [ ] Confirm working hours, timezone, and mentoring length in app/lib/booking.ts

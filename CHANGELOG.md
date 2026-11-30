@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-30 (Booking: dot cat and /book)
+- Added a glowing dot-matrix cat between the AI Engineering Assistant and Multimodal Spectroscopic Systems case studies. Its dots fly in and assemble, the cat walks in from the left and sits on a "Let's hangout!" button. Original drawing in code; pauses off screen; reduced motion shows it already sitting.
+- New `/book` page with two offerings: SaaS for battery and energy providers (USD 300, 60 min; draws on Wire Lens and Wiretool, named as AYK tools at summary level only, plus the SOH Calculator and BOM workspace) and mentoring for careers in energy and AI (USD 49, 45 min).
+- Booking panel: timezone picker (detects the visitor's), month calendar of bookable days, and time slots converted from the host's working hours (`app/lib/booking.ts`). Hands off to Cal.com for payment once `calUsername` is set; until then it opens a prefilled email request.
+
 ## 2026-11-30 (Pedestrian signal animation)
 - Added an original canvas animation beside the Selected work heading: a three-lamp pedestrian signal with dot-matrix screens. The figure waits in red (with a wave), jumps out, hangs in amber, drops onto the green lamp's light bar (which gives like a trampoline), and bounces back to red. The lamp he is in lights up and tints its hood.
 - Drawn entirely in code (no video or image assets); restarts from the pause when scrolled into view, stops off screen, and shows a still red figure for reduced motion.

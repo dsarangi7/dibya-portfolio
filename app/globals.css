@@ -406,3 +406,10 @@ body {
 .stack-bubble[data-lit="group"] .stack-sphere {
   transform: scale(1.03);
 }
+
+/* "Let's hangout!" booking button */
+.hangout-button {
+  border-radius: 6px;
+  box-shadow: 0 0 18px color-mix(in oklab, var(--primary) 35%, transparent), inset 0 0 12px color-mix(in oklab, var(--primary) 18%, transparent);
+  text-shadow: 0 0 8px color-mix(in oklab, var(--primary) 60%, transparent);
+}
