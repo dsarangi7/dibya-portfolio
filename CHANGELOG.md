@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-30 (Tech stack bubbles)
+- Added an interactive tech-stack cluster to the Toolkit section: 33 tools from the case studies, lab projects and docs, sized by how many projects use them and coloured by group (web, data and science, AI and ML, infra).
+- A small physics loop packs the bubbles with the most-used tools in the middle; one bubble lights up at a time and shows its name, with a caption listing the projects that use it. Hover or tap to light a bubble; group chips light a whole group. Pauses off screen, respects reduced motion, and has a screen-reader list.
+- Added `--violet` and `--blue` theme tokens.
+
 ## 2026-11-20 (New logo)
 - Replaced the gradient "DJS" monogram with a battery-cell mark: a cell outline, a charge bar in the primary colour, and "dj" drawn as strokes. It follows the light/dark theme tokens and stays legible at nav size.
 - Added a matching `app/icon.svg` favicon that adapts to the browser's colour scheme, replacing the default Next.js favicon.

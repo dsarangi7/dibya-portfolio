@@ -11,6 +11,8 @@
   --background-raised: oklch(23.5% 0.01 250);
   --primary: oklch(84.42% 0.19 202.24);
   --gold: oklch(86% 0.13 88);
+  --violet: oklch(72% 0.16 300);
+  --blue: oklch(72% 0.13 255);
   --text: oklch(100% 0 0);
   --text-title: var(--text);
   --text-body: color-mix(in oklab, var(--text) 78%, transparent);
@@ -30,6 +32,8 @@
   --background-raised: oklch(93.2% 0.006 250);
   --primary: oklch(55% 0.12 218);
   --gold: oklch(58% 0.125 68);
+  --violet: oklch(52% 0.17 300);
+  --blue: oklch(50% 0.14 258);
   --text: oklch(19% 0.012 250);
 }
 
@@ -312,4 +316,93 @@ body {
   .wipe-word::after {
     display: none;
   }
+}
+
+/* Tech stack bubbles */
+.stack-sphere {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 34% 28%, color-mix(in oklab, white 28%, var(--c) 30%) 0%, transparent 46%),
+    radial-gradient(circle at 50% 55%, color-mix(in oklab, var(--c) 34%, transparent) 0%, color-mix(in oklab, var(--c) 14%, transparent) 70%);
+  border: 1px solid color-mix(in oklab, var(--c) 30%, transparent);
+  opacity: 0.4;
+  transform: scale(1);
+  transition: opacity 500ms ease, transform 600ms var(--bezier-fastout-slowin), box-shadow 600ms ease, background 600ms ease;
+}
+
+.stack-bubble[data-lit] {
+  z-index: 2;
+}
+
+.stack-bubble[data-lit] .stack-sphere {
+  opacity: 1;
+  transform: scale(1.16);
+  background:
+    radial-gradient(circle at 34% 28%, color-mix(in oklab, white 60%, var(--c)) 0%, transparent 50%),
+    radial-gradient(circle at 50% 55%, color-mix(in oklab, var(--c) 92%, transparent) 0%, color-mix(in oklab, var(--c) 55%, transparent) 75%);
+  border-color: color-mix(in oklab, white 30%, var(--c));
+  box-shadow: 0 0 24px color-mix(in oklab, var(--c) 85%, transparent), 0 0 90px color-mix(in oklab, var(--c) 45%, transparent);
+}
+
+.stack-bubble[data-dim] .stack-sphere {
+  opacity: 0.18;
+}
+
+.stack-label {
+  padding: 0 6px;
+  font-family: var(--font-code), ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
+  color: oklch(18% 0.02 250);
+  text-shadow: 0 0 8px color-mix(in oklab, white 70%, transparent);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 400ms ease, transform 500ms var(--bezier-fastout-slowin);
+}
+
+.stack-bubble[data-lit] .stack-label {
+  opacity: 1;
+  transform: none;
+}
+
+.stack-core {
+  background: radial-gradient(circle, color-mix(in oklab, var(--primary) 45%, transparent) 0%, color-mix(in oklab, var(--gold) 18%, transparent) 40%, transparent 70%);
+  filter: blur(30px);
+  opacity: 0.8;
+}
+
+:root[data-theme="light"] .stack-core {
+  opacity: 0.3;
+}
+
+.stack-dust {
+  background: color-mix(in oklab, var(--primary) 50%, transparent);
+  opacity: 0.25;
+  animation: stack-dust 9s ease-in-out infinite;
+}
+
+@keyframes stack-dust {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.15; }
+  50% { transform: translate3d(6px, -10px, 0); opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-dust { animation: none; }
+}
+
+:root[data-theme="light"] .stack-label {
+  color: white;
+  text-shadow: 0 0 6px color-mix(in oklab, black 45%, transparent);
+}
+
+.stack-bubble[data-lit="group"] .stack-sphere {
+  transform: scale(1.03);
 }

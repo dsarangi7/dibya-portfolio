@@ -87,3 +87,4 @@
 - [ ] Optional: export a short video loop of the animation for LinkedIn
 - [x] Mobile pass at 375 px; enlarge lab link tap targets
 - [x] New battery-cell logo and matching favicon
+- [x] Interactive tech-stack bubble cluster in the Toolkit section
