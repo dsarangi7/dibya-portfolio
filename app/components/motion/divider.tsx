@@ -51,7 +51,7 @@ export function Divider({
 /** Index tag used above section titles: divider + "01 / Label". */
 export function SectionTag({ index, label, gold }: { index: string; label: string; gold?: boolean }) {
   return (
-    <div className="mb-8 grid grid-cols-[90px_1fr] items-center gap-4">
+    <div className="mb-8 grid grid-cols-[56px_1fr] items-center gap-3 sm:grid-cols-[90px_1fr] sm:gap-4">
       <Divider gold={gold} />
       <motion.p
         className={`font-mono text-sm font-medium tracking-wide ${gold ? "text-gold" : "text-primary"}`}

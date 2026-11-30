@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-30 (Pedestrian signal animation)
+- Added an original canvas animation beside the Selected work heading: a three-lamp pedestrian signal with dot-matrix screens. The figure waits in red (with a wave), jumps out, hangs in amber, drops onto the green lamp's light bar (which gives like a trampoline), and bounces back to red. The lamp he is in lights up and tints its hood.
+- Drawn entirely in code (no video or image assets); restarts from the pause when scrolled into view, stops off screen, and shows a still red figure for reduced motion.
+- Section tags use a shorter divider on phones so the label stays on one line beside the signal.
+
 ## 2026-11-30 (Tech stack bubbles)
 - Added an interactive tech-stack cluster to the Toolkit section: 33 tools from the case studies, lab projects and docs, sized by how many projects use them and coloured by group (web, data and science, AI and ML, infra).
 - A small physics loop packs the bubbles with the most-used tools in the middle; one bubble lights up at a time and shows its name, with a caption listing the projects that use it. Hover or tap to light a bubble; group chips light a whole group. Pauses off screen, respects reduced motion, and has a screen-reader list.

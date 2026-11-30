@@ -88,3 +88,4 @@
 - [x] Mobile pass at 375 px; enlarge lab link tap targets
 - [x] New battery-cell logo and matching favicon
 - [x] Interactive tech-stack bubble cluster in the Toolkit section
+- [x] Pedestrian-signal animation beside the Selected work heading
