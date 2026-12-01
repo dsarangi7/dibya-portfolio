@@ -51,7 +51,7 @@
 - [x] Add Lab section of public GitHub side projects with live repo metadata and filters
 - [x] Rewrite homepage story in first person; merge journey, research, and video spotlights
 - [ ] Review first-person story copy and Lab project selection
-- [ ] Decide whether the public WireFlow repo should stay public (describes employer-internal tooling)
+- [x] Decide whether the public WireFlow repo should stay public (AYK approved public links to WireFlow and Wirelens, 2026-11-30)
 - [x] Highlight the Engineering Operating System in the homepage hero
 - [x] Add a sanitized Engineering Operating System dashboard image
 - [ ] Add chatbot concept

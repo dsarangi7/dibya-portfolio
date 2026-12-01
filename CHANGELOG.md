@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-01 (Agent guide)
+- Rewrote `AGENTS.md` as a complete onboarding guide: hard rules and confidentiality limits, commands, repository map, dual Vercel/GitHub Pages deployment, design conventions, booking setup, project skills, verified career facts, verification steps, and open work.
+
 ## 2026-11-30 (WireFlow and Wirelens links)
 - The consulting offering on `/book` now links to the live WireFlow and Wirelens sites on GitHub Pages (both built at AYK Energy; AYK approved public links). Open in a new tab.
 
