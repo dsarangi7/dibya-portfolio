@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-03 (Title update)
+- Updated the role title to Mid-Level Battery Data Analytics Engineer (since October 2026) in the hero, page metadata, story, timeline, README, `AGENTS.md` and `docs/references`. Older changelog entries keep the previous title as history.
+
 ## 2026-12-01 (Agent guide)
 - Rewrote `AGENTS.md` as a complete onboarding guide: hard rules and confidentiality limits, commands, repository map, dual Vercel/GitHub Pages deployment, design conventions, booking setup, project skills, verified career facts, verification steps, and open work.
 

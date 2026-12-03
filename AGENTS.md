@@ -4,7 +4,7 @@ The primary instruction file for any agent working on this repository. Read it f
 
 ## 1. What this is
 
-Dibya Jyoti Sarangi's personal engineering portfolio: a recruiter- and client-facing site presenting Dibya as a **Senior Battery Analytics Engineer** (marine lithium-ion battery systems, battery analytics, engineering AI) with a physics, applied-optics and biomedical-photonics research background. It also sells two bookable sessions (consulting and mentoring) on `/book`.
+Dibya Jyoti Sarangi's personal engineering portfolio: a recruiter- and client-facing site presenting Dibya as a **Mid-Level Battery Data Analytics Engineer** (marine lithium-ion battery systems, battery analytics, engineering AI) with a physics, applied-optics and biomedical-photonics research background. It also sells two bookable sessions (consulting and mentoring) on `/book`.
 
 Live sites, both deployed from `main`:
 
@@ -168,7 +168,7 @@ Read the matching `SKILL.md` before the work it covers:
 | 2021–23 | M.Tech Applied Optics & Physics, IIT Delhi; Dr. Shankar Dayal Sharma Gold Medal |
 | Jul 2023 – Jan 2025 | PhD trainee, Medical Optics group (Prof. Turgut Durduran), ICFO Barcelona; MSCA FLIGHT fellow |
 | Jan 2025 | R&D Engineer, marine battery systems, AYK Energy |
-| Since Oct 2026 | Senior Battery Analytics Engineer, AYK Energy |
+| Since Oct 2026 | Mid-Level Battery Data Analytics Engineer, AYK Energy |
 
 - **ICFO period.** The work covered diffuse optics, DCS and TRS, MATLAB and R, the LUCA thyroid-screening project, and Hospital Clínic Barcelona. The PhD was **not completed**; Dibya left by choice to move into energy. ICFO issued a Certificate of Advanced Training in Photonics (May 2025).
 - **Open questions** (do not resolve by guessing):

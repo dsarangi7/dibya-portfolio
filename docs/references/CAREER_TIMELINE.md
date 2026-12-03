@@ -19,9 +19,9 @@
 - DCS and TRS acquisition; MATLAB and R analysis workflows; physics-based modelling and signal processing.
 - PhD not completed: left voluntarily to move into the energy sector. ICFO issued a Certificate of Advanced Training in Photonics (May 2025). Present as research training, not a completed PhD.
 
-## October 2026-Present: Senior Battery Analytics Engineer
+## October 2026-Present: Mid-Level Battery Data Analytics Engineer
 - AYK Energy, Zhuhai, China.
-- Current professional identity: Senior Battery Analytics Engineer (marine lithium-ion battery systems).
+- Current professional identity: Mid-Level Battery Data Analytics Engineer (marine lithium-ion battery systems).
 
 ## January 2025-October 2026: R&D Engineer
 - AYK Energy, Zhuhai, China.

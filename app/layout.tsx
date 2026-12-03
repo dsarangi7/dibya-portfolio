@@ -12,17 +12,17 @@ const code = JetBrains_Mono({ subsets: ["latin"], variable: "--font-code", displ
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: {
-    default: "Dibya Jyoti Sarangi | Senior Battery Analytics Engineer",
+    default: "Dibya Jyoti Sarangi | Mid-Level Battery Data Analytics Engineer",
     template: "%s",
   },
   description:
-    "Portfolio homepage for Dibya Jyoti Sarangi, a Senior Battery Analytics Engineer focused on marine battery systems, battery analytics, intelligent diagnostics, and AI engineering systems.",
+    "Portfolio homepage for Dibya Jyoti Sarangi, a Mid-Level Battery Data Analytics Engineer focused on marine battery systems, battery analytics, intelligent diagnostics, and AI engineering systems.",
   applicationName: "Dibya Jyoti Sarangi Portfolio",
   authors: [{ name: "Dibya Jyoti Sarangi" }],
   creator: "Dibya Jyoti Sarangi",
   keywords: [
     "Dibya Jyoti Sarangi",
-    "Senior Battery Analytics Engineer",
+    "Mid-Level Battery Data Analytics Engineer",
     "Battery R&D Engineer",
     "Marine Battery Engineer",
     "marine battery analytics",
@@ -38,13 +38,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/",
     siteName: "Dibya Jyoti Sarangi Portfolio",
-    title: "Dibya Jyoti Sarangi | Senior Battery Analytics Engineer",
+    title: "Dibya Jyoti Sarangi | Mid-Level Battery Data Analytics Engineer",
     description:
       "Recruiter-facing engineering portfolio centered on marine battery R&D, battery analytics, intelligent diagnostics, AI engineering systems, and a physics research foundation.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dibya Jyoti Sarangi | Senior Battery Analytics Engineer",
+    title: "Dibya Jyoti Sarangi | Mid-Level Battery Data Analytics Engineer",
     description:
       "Marine battery R&D, battery analytics, intelligent diagnostics, AI engineering systems, and a physics-trained engineering foundation.",
   },

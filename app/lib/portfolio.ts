@@ -12,9 +12,9 @@ export type ProjectCard = {
 
 export const heroCopy = {
   name: "Dibya Jyoti Sarangi",
-  role: "Senior Battery Analytics Engineer — Marine Battery Systems, Analytics & Engineering AI",
+  role: "Mid-Level Battery Data Analytics Engineer — Marine Battery Systems, Analytics & Engineering AI",
   headline:
-    "Senior Battery Analytics Engineer building intelligent battery analytics, telemetry diagnostics, and AI-powered engineering systems with a physics and research foundation.",
+    "Mid-Level Battery Data Analytics Engineer building intelligent battery analytics, telemetry diagnostics, and AI-powered engineering systems with a physics and research foundation.",
   highlights: [
     "Marine battery analytics",
     "Intelligent diagnostics",
@@ -32,7 +32,7 @@ export const story = {
   greeting: "Hi, I'm Dibya",
   paragraphs: [
     "I trained as a physicist. I studied applied optics at IIT Delhi, where I received the Dr. Shankar Dayal Sharma Gold Medal, then spent eighteen months as a PhD trainee in ICFO Barcelona's Medical Optics group as a Marie Skłodowska-Curie FLIGHT fellow. I measured light in living tissue with time-resolved and diffuse correlation spectroscopy, on a laser-and-ultrasound thyroid screening project with Hospital Clínic Barcelona. I chose to leave before finishing the PhD and move into energy; ICFO certified the period as advanced training in photonics.",
-    "In January 2025 I moved into marine battery R&D, and since October 2026 I have been the Senior Battery Analytics Engineer. The instruments changed, but the problem is familiar: noisy signals, careful baselines, and results an engineer has to be able to trust. I work on telemetry diagnostics, parameter estimation and anomaly review for marine lithium-ion systems, and on the software teams actually adopt. One example: moving a 30-engineer R&D team from Excel to a governed BOM and change-control workflow.",
+    "In January 2025 I moved into marine battery R&D, and since October 2026 I have been the Mid-Level Battery Data Analytics Engineer. The instruments changed, but the problem is familiar: noisy signals, careful baselines, and results an engineer has to be able to trust. I work on telemetry diagnostics, parameter estimation and anomaly review for marine lithium-ion systems, and on the software teams actually adopt. One example: moving a 30-engineer R&D team from Excel to a governed BOM and change-control workflow.",
     "Outside work I keep building, mostly in public: a fleet battery analytics platform, an EKF state-of-charge model, a speaking-practice app that runs Whisper in the browser, and a small pixel office where my AI agents work. You'll find them in the lab below.",
   ],
 };
@@ -50,7 +50,7 @@ export const timeline: TimelineItem[] = [
   { years: "2021–23", title: "M.Tech Applied Optics & Physics · Gold Medal", place: "IIT Delhi" },
   { years: "2023–25", title: "PhD trainee, Medical Optics · MSCA FLIGHT", place: "ICFO Barcelona" },
   { years: "2025–26", title: "R&D Engineer, Marine Battery Systems", place: "AYK Energy" },
-  { years: "2026–", title: "Senior Battery Analytics Engineer", place: "AYK Energy", current: true },
+  { years: "2026–", title: "Mid-Level Battery Data Analytics Engineer", place: "AYK Energy", current: true },
 ];
 
 export const toolkit: { heading: string; items: string[] }[] = [
