@@ -122,6 +122,12 @@ Combines hands-on battery engineering execution with research-grade analytical r
 ### Engineering Automation
 
 * Developed software-driven engineering workflows combining analytics, automation, and AI-assisted decision support.
+* Built a browser tool that generates battery rack wiring sheets and electrical diagrams from AutoCAD drawings, routing cables through the trays automatically and exporting production-ready PDFs (WireFlow).
+* Built an interactive 3D wiring guide (three.js), generated from SolidWorks models, that walks technicians through each cable route (Wirelens).
+* Automated battery rack design: a rules engine derived from the SolidWorks master model generates rack configurations, kit BOMs and CAD equation files from a browser UI.
+* Built an OCR tool that turns engineering drawings into incoming-inspection lists ready to import into MES, applying tolerance rules automatically with inspector review.
+* Replaced the pre-sales Excel sizing workbook with a tested TypeScript web app for BESS sizing, voltage calculations and 20-year SOH degradation modelling.
+* Built an AI copilot that helps application engineers answer customer technical questions.
 
 #### Technologies
 

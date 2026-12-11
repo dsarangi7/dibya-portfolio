@@ -5,7 +5,7 @@ import workspacePreview from "@/public/engineering-os-workspace.png";
 
 const title = "BOM Engineering Workspace";
 const description =
-  "I built and rolled out a production engineering operating system that moved the entire R&D engineering team from Excel to one workspace for part lifecycles, bills of materials, and engineering changes.";
+  "I built and rolled out a production platform that moved the entire R&D engineering team from Excel to one workspace for part lifecycles, bills of materials, and engineering changes.";
 
 export const metadata: Metadata = {
   title: `${title} | Dibya Jyoti Sarangi`,
@@ -31,6 +31,10 @@ const sections = [
     body: "The workspace normalizes incoming Excel workbooks and generates structured differences between BOM revisions. Where-used queries walk the assembly tree so engineers can see which assemblies contain a part and assess the impact of a revision before approving it.",
   },
   {
+    title: "Part-number applications",
+    body: "Engineers apply for new part numbers and raise ECR and part modification requests in the same workspace, with part photos attached. Reviewers approve or reject applications one at a time or in batches. By December 2026 the team had decided nearly 1,400 new part-number applications this way, with only a handful rejected, instead of tracking requests by email and spreadsheet.",
+  },
+  {
     title: "Change control and the ERP handoff",
     body: "New part numbers, revision upgrades, and corrections go through approval workflows. Snapshots preserve the prior record for audit and rollback, and critical updates run in sequence to protect consistency. Linking approved revisions and their ECNs to the ERP workflow helps procurement and purchasing avoid ordering obsolete or mismatched parts.",
   },
@@ -44,21 +48,21 @@ export default function BomEngineeringWorkspacePage() {
   return (
     <ProjectDetailLayout
       title={title}
-      category="Engineering Operating System"
+      category="BOM, Part Number & ECN Platform"
       description={description}
-      note="A 30-engineer R&D team processed about 1,000 governed approvals on one BOM and ECN platform in 16 weeks (21 July–10 November 2026)."
+      note="Rollout: a 30-engineer R&D team processed about 1,000 governed approvals in the first 16 weeks (21 July–10 November 2026). Adoption since: nearly 1,400 new part-number applications decided by December 2026."
     >
       <figure className="overflow-hidden border border-line bg-bg-light/50">
-        <a href="https://engineering-operating-system-demo.vercel.app/" aria-label="Open the Engineering Operating System demo" className="block">
+        <a href="https://engineering-operating-system-demo.vercel.app/" aria-label="Open the BOM workspace demo" className="block">
           <Image
             src={workspacePreview}
-            alt="Engineering Operating System workspace with item search, item master governance, and BOM conversion and comparison tools"
+            alt="BOM workspace with item search, item master governance, and BOM conversion and comparison tools"
             className="h-auto w-full"
             sizes="(min-width: 1280px) 1152px, 100vw"
           />
         </a>
         <figcaption className="border-t border-line px-6 py-4 text-sm leading-6 text-body">
-          Sanitized recreation of the Engineering Operating System dashboard. Engineers can search the item master,
+          Sanitized recreation of the workspace dashboard. Engineers can search the item master,
           compare BOMs, and roll up part quantities from the same workspace. Select the image to open the live demo.
         </figcaption>
       </figure>
@@ -67,7 +71,7 @@ export default function BomEngineeringWorkspacePage() {
         {sections.map((section) => (
           <section
             key={section.title}
-            className="border border-line bg-bg-light/50 p-8"
+            className="border border-line bg-bg-light/50 p-8 lg:[&:last-child:nth-child(odd)]:col-span-2"
           >
             <h2 className="text-2xl font-medium text-title">{section.title}</h2>
             <p className="mt-4 leading-8 text-body">{section.body}</p>

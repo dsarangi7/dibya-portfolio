@@ -91,5 +91,10 @@
 - [x] Pedestrian-signal animation beside the Selected work heading
 - [x] Dot cat and "Let's hangout!" button; /book page with consulting and mentoring
 - [x] Update role title to Mid-Level Battery Data Analytics Engineer across site and docs
+- [x] Add the smaller AYK tools grid (WireFlow, Wirelens, rack configurator, drawing checker, BESS sizing, copilot)
+- [x] Rename BOM label to "BOM, Part Number & ECN Platform" and add part-number adoption figures
+- [ ] Push the matching GitHub profile README update (BOM row, title, banner) once approved
+- [ ] Confirm application engineering copilot details (stack, status, outcome)
+- [ ] Decide whether Proposal Intelligence is the AI Engineering Assistant case study, and refresh that case study's stack if so
 - [ ] Create Cal.com account, connect Stripe, add event types `saas-consulting` and `mentoring`, set `calUsername` in app/lib/booking.ts
 - [ ] Confirm working hours, timezone, and mentoring length in app/lib/booking.ts

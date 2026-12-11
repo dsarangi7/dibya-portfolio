@@ -69,8 +69,9 @@ app/
     visual-system.tsx    DjsMonogram (battery-cell logo) + small SVG icons
     intro.tsx            hero (rotating disciplines, displacement sphere)
     work-section.tsx     "Signals, systems, tools": SignalWalker beside the heading,
-                         project cards, HangoutStage inserted before the multimodal card
+                         project cards; WorkTools + HangoutStage inserted before the multimodal card
     signal-walker.tsx    canvas pedestrian signal; dot-matrix figure jumps red → amber → green
+    work-tools.tsx       "Also built at AYK Energy" grid of six smaller tools (data: lib/work-tools.ts)
     hangout-stage.tsx    DotCat + "Let's hangout!" button → /book
     dot-cat.tsx          canvas glowing dot cat: dots assemble, walks in, sits on the button
     project-summary.tsx  featured project row (stack line when project.stack is set)
@@ -87,6 +88,7 @@ app/
   lib/
     portfolio.ts         hero copy, story, timeline, toolkit, featuredProjects (source of truth)
     side-projects.ts     lab projects + GitHub fetch (revalidate 86400, fallbacks included)
+    work-tools.ts        sanitized copy for the smaller AYK tools (only WireFlow/Wirelens get links)
     stack.ts             tech-stack bubbles: tool → group → projects that use it
     booking.ts           booking config: Cal.com username, host timezone/hours, offerings, prices
     slots.ts             timezone maths (no date library): zonedToUtc, bookableSlots, offsets

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-11 (BOM platform naming and adoption)
+- Relabelled the BOM case study and homepage card from "Engineering Operating System" to "BOM, Part Number & ECN Platform".
+- Added a "Part-number applications" section to the BOM case study: engineers apply for part numbers and raise ECR / part modification requests in the workspace, and nearly 1,400 applications had been decided by December 2026. Kept separate from the rollout milestone (about 1,000 governed approvals in the first 16 weeks); the two figures are not added together. Figures are rounded; the internal UI screenshot is not published.
+- An odd last section card on the case study now spans the full width on large screens.
+
+## 2026-12-10 (Tools built at AYK)
+- Added an "Also built at AYK Energy" grid to the Work section, between the AI Engineering Assistant and the dot cat: WireFlow and Wirelens (with live links), a battery rack configurator, a drawing-to-inspection checker, a pre-sales BESS sizing tool and an application engineering copilot. Copy is sanitized: no document or technote numbers, no customer or vessel details, no ERP vendor, and generic names for tools without approved public names.
+- Tech-stack bubbles now include these tools, plus SolidWorks, AutoCAD DXF and OCR. The data group is renamed "Data, science & CAD".
+- Added matching sanitized entries to `docs/references/PROJECTS.md` and `CV_MASTER.md`.
+
 ## 2026-12-03 (Title update)
 - Updated the role title to Mid-Level Battery Data Analytics Engineer (since October 2026) in the hero, page metadata, story, timeline, README, `AGENTS.md` and `docs/references`. Older changelog entries keep the previous title as history.
 

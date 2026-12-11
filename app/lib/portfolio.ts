@@ -103,18 +103,18 @@ export const profileSummary = {
   ],
 };
 
-export const engineeringOperatingSystem: ProjectCard = {
+export const bomWorkspace: ProjectCard = {
   title: "BOM Engineering Workspace",
-  subtitle: "Engineering Operating System",
+  subtitle: "BOM, Part Number & ECN Platform",
   summary:
-    "Moved a 30-engineer R&D team from Excel to one BOM and ECN platform that handled about 1,000 governed approvals in 16 weeks.",
-  tags: ["BOM Intelligence", "Change Control", "ERP"],
+    "Moved a 30-engineer R&D team from Excel to one platform for BOMs, part numbers and ECNs: about 1,000 governed approvals in the first 16 weeks, and nearly 1,400 part-number applications decided so far.",
+  tags: ["BOM Intelligence", "Part Numbers", "Change Control", "ERP"],
   link: "/projects/bom-engineering-workspace",
   visual: "bom",
 };
 
 export const featuredProjects: ProjectCard[] = [
-  engineeringOperatingSystem,
+  bomWorkspace,
   {
     title: "Battery Analytics & Intelligent Diagnostics",
     subtitle: "Telemetry-driven battery diagnostics",
