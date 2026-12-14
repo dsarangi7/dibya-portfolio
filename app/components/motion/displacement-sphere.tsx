@@ -89,9 +89,9 @@ void main(){
   float diffuse = max(dot(normalize(vNormal), normalize(lightDir)), 0.0);
   vec3 lit = base * (0.18 + 0.9 * diffuse);
   vec3 darkCol = mix(lit, lit * tint, 0.4) * 0.42;
-  // Light theme: a pale porcelain sphere with soft teal shading.
+  // Light theme: a pale porcelain sphere with soft lavender shading.
   float v = clamp(dot(lit, vec3(0.333)), 0.0, 1.0);
-  vec3 lightCol = mix(vec3(0.985, 0.988, 0.992), vec3(0.62, 0.78, 0.84), v * 0.75);
+  vec3 lightCol = mix(vec3(0.995, 0.993, 1.0), vec3(0.80, 0.76, 0.96), v * 0.7);
   gl_FragColor = vec4(mix(darkCol, lightCol, lightMode), 1.0);
 }`;
 

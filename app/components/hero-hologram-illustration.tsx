@@ -59,6 +59,21 @@ export function HeroHologramIllustration() {
             />
             <feBlend in="SourceGraphic" />
           </filter>
+          <linearGradient id="boltNeon" x1="360" y1="260" x2="372" y2="430" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#fbffb8" />
+            <stop offset="0.45" stopColor="#d9ff3d" />
+            <stop offset="1" stopColor="#3dffb4" />
+          </linearGradient>
+          <filter id="neonBloom" x="200" y="150" width="320" height="420" filterUnits="userSpaceOnUse">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b1" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="b2" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="30" result="b3" />
+            <feMerge>
+              <feMergeNode in="b3" />
+              <feMergeNode in="b2" />
+              <feMergeNode in="b1" />
+            </feMerge>
+          </filter>
           <pattern id="circuitGrid" width="44" height="44" patternUnits="userSpaceOnUse">
             <path d="M44 0H0V44" stroke="#67e8f9" strokeOpacity="0.11" strokeWidth="1" />
             <circle cx="0" cy="0" r="2" fill="#67e8f9" fillOpacity="0.18" />
@@ -86,10 +101,33 @@ export function HeroHologramIllustration() {
           <rect x="288" y="208" width="144" height="264" rx="34" fill="#07111f" fillOpacity="0.88" stroke="#67e8f9" strokeOpacity="0.62" strokeWidth="2" />
           <path d="M330 190H390C398.8 190 406 197.2 406 206V218H314V206C314 197.2 321.2 190 330 190Z" fill="#07111f" stroke="#67e8f9" strokeOpacity="0.5" strokeWidth="2" />
           <rect x="308" y="234" width="104" height="206" rx="24" fill="url(#batterySkin)" fillOpacity="0.34" />
-          <path d="M360 260L322 356H360L336 430L420 332H372L398 260H360Z" fill="#e6fbff" fillOpacity="0.85" />
           <path d="M319 459H421" stroke="#f8d36b" strokeOpacity="0.68" strokeWidth="4" strokeLinecap="round" />
           <path d="M318 244H422" stroke="#67e8f9" strokeOpacity="0.42" strokeWidth="2" />
           <path d="M318 443H422" stroke="#67e8f9" strokeOpacity="0.24" strokeWidth="2" />
+        </g>
+
+        {/* Neon bolt: floats with the cell, flickers like a gas tube, energy runs round its edge */}
+        <g className="hero-hologram__battery">
+          <path className="hero-bolt__bloom" d="M360 260L322 356H360L336 430L420 332H372L398 260H360Z" fill="#c8ff2e" filter="url(#neonBloom)" />
+          <path className="hero-bolt__core" d="M360 260L322 356H360L336 430L420 332H372L398 260H360Z" fill="url(#boltNeon)" />
+          <path
+            className="hero-bolt__trace"
+            d="M360 260L322 356H360L336 430L420 332H372L398 260H360Z"
+            pathLength={100}
+            stroke="#ffffff"
+            strokeWidth="3"
+            strokeLinejoin="round"
+            strokeDasharray="16 84"
+          />
+          <path
+            className="hero-bolt__trace hero-bolt__trace--late"
+            d="M360 260L322 356H360L336 430L420 332H372L398 260H360Z"
+            pathLength={100}
+            stroke="#eaff9a"
+            strokeWidth="2"
+            strokeLinejoin="round"
+            strokeDasharray="8 92"
+          />
         </g>
 
         <g className="hero-hologram__telemetry">

@@ -85,6 +85,7 @@ app/
     photon-migration.tsx Monte Carlo photon "banana" animation (multimodal case study)
     booking-panel.tsx    offerings, timezone picker, calendar, slots, Cal.com/email hand-off
     footer.tsx           Contact section + footer
+    cursor-blob.tsx      soft violet glow trailing the mouse (light theme, fine pointers only)
     signal-portrait.tsx, theme-toggle.tsx, motion/ (reveal, decoder-text, divider, sphere)
   lib/
     portfolio.ts         hero copy, story, timeline, toolkit, featuredProjects (source of truth)

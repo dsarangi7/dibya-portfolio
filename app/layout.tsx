@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CursorBlob } from "@/app/components/cursor-blob";
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/app/components/navbar";
@@ -80,6 +81,7 @@ export default function RootLayout({
           <Navbar />
           {children}
         </Providers>
+        <CursorBlob />
       </body>
     </html>
   );

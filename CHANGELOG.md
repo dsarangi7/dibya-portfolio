@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-14 (Brighter light theme and cursor glow)
+- Light theme retuned from a cool blue-grey to clean near-white paper with a faint violet cast; panels, raised surfaces and text pick up the same tint. Dark theme unchanged.
+- Hero sphere in light mode now shades from porcelain white to soft lavender instead of teal-grey.
+- Hero cell moved up on large screens (`lg:top-[34%]`) so it sits beside "Battery" and no longer overlaps the rotating second line ("Engineering AI").
+- The lightning bolt inside the hero cell is now a bright neon (pale yellow → electric lime → mint) with a layered bloom, a neon-tube flicker, and two energy sparks running round its outline. Stops with reduced motion.
+- On phones the rotating second headline line is scaled to 0.8em and kept on one line, so "Engineering AI" no longer wraps up over "Battery".
+- Added a soft violet glow that trails the mouse pointer (`app/components/cursor-blob.tsx`): light theme only, mouse devices only (hidden on touch), eases toward the pointer and stops animating once it settles; follows directly with reduced motion. Original implementation, inspired by a reference site.
+
 ## 2026-12-11 (Workflow animations in case studies)
 - Added an animated "How it works" workflow diagram to all five case studies, in addition to the existing content. Cards are joined by connectors, and a glowing pulse travels each route, lighting every step as it arrives; outputs stay lit until the loop restarts. Original design in the site's style, inspired by a reference recording; nothing copied.
 - One reusable component (`app/components/workflow-diagram.tsx`) with per-study data in `app/lib/workflows.ts`. SVG schematic from 768 px up; phones get a vertical step list driven by the same clock. Pauses off screen, honours reduced motion (static frame with the output lit), theme-aware, and has a screen-reader label listing the steps.

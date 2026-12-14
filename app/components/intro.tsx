@@ -53,7 +53,7 @@ export function Intro() {
       {/* Battery hologram: kept from the original hero, now parallaxing off on scroll */}
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute top-[6%] right-[-22%] w-[min(78vw,640px)] opacity-60 sm:right-[-8%] lg:top-1/2 lg:right-[2%] lg:w-[min(46vw,620px)] lg:-translate-y-1/2 lg:opacity-100"
+        className="pointer-events-none absolute top-[6%] right-[-22%] w-[min(78vw,640px)] opacity-60 sm:right-[-8%] lg:top-[34%] lg:right-[2%] lg:w-[min(46vw,620px)] lg:-translate-y-1/2 lg:opacity-100"
         style={{ y: batteryY, opacity: batteryOpacity }}
         initial={{ scale: 0.92, filter: "blur(8px)" }}
         animate={{ scale: 1, filter: "blur(0px)" }}
@@ -88,7 +88,7 @@ export function Intro() {
               transition={{ duration: 0.8, delay: 1, ease: fastOutSlowIn }}
             />
           </span>
-          <span aria-hidden className="relative flex h-[1.1em] items-center">
+          <span aria-hidden className="relative flex h-[1.1em] items-center whitespace-nowrap max-sm:text-[0.8em]">
             <AnimatePresence mode="wait" initial>
               <motion.span
                 key={disciplines[index]}
