@@ -94,6 +94,7 @@
 - [x] Add the smaller AYK tools grid (WireFlow, Wirelens, rack configurator, drawing checker, BESS sizing, copilot)
 - [x] Rename BOM label to "BOM, Part Number & ECN Platform" and add part-number adoption figures
 - [ ] Push the matching GitHub profile README update (BOM row, title, banner) once approved
+- [x] Animated workflow diagram in each case study
 - [ ] Confirm application engineering copilot details (stack, status, outcome)
 - [ ] Decide whether Proposal Intelligence is the AI Engineering Assistant case study, and refresh that case study's stack if so
 - [ ] Create Cal.com account, connect Stripe, add event types `saas-consulting` and `mentoring`, set `calUsername` in app/lib/booking.ts

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-11 (Workflow animations in case studies)
+- Added an animated "How it works" workflow diagram to all five case studies, in addition to the existing content. Cards are joined by connectors, and a glowing pulse travels each route, lighting every step as it arrives; outputs stay lit until the loop restarts. Original design in the site's style, inspired by a reference recording; nothing copied.
+- One reusable component (`app/components/workflow-diagram.tsx`) with per-study data in `app/lib/workflows.ts`. SVG schematic from 768 px up; phones get a vertical step list driven by the same clock. Pauses off screen, honours reduced motion (static frame with the output lit), theme-aware, and has a screen-reader label listing the steps.
+- Workflow copy only restates what each case study already says; no internal data.
+
 ## 2026-12-11 (BOM platform naming and adoption)
 - Relabelled the BOM case study and homepage card from "Engineering Operating System" to "BOM, Part Number & ECN Platform".
 - Added a "Part-number applications" section to the BOM case study: engineers apply for part numbers and raise ECR / part modification requests in the workspace, and nearly 1,400 applications had been decided by December 2026. Kept separate from the rollout milestone (about 1,000 governed approvals in the first 16 weeks); the two figures are not added together. Figures are rounded; the internal UI screenshot is not published.

@@ -1,3 +1,5 @@
+import { WorkflowDiagram } from "@/app/components/workflow-diagram";
+import { workflows } from "@/app/lib/workflows";
 import ProjectDetailLayout from "@/app/components/project-detail-layout";
 import type { Metadata } from "next";
 
@@ -25,6 +27,8 @@ export default function BatteryAnalyticsPage() {
       description="A battery-first engineering approach to marine lithium-ion telemetry, anomaly detection, parameter review, and diagnostics for confident engineering action."
       note="Sanitized public-safe case study: no proprietary company data is exposed."
     >
+      <WorkflowDiagram workflow={workflows.analytics} />
+
       <div className="grid gap-6 xl:grid-cols-[1.3fr_0.9fr]">
         <div className="space-y-8">
           <article className="border border-line bg-bg-light/50 p-8">

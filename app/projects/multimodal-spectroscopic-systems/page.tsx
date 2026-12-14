@@ -1,3 +1,5 @@
+import { WorkflowDiagram } from "@/app/components/workflow-diagram";
+import { workflows } from "@/app/lib/workflows";
 import ProjectDetailLayout from "@/app/components/project-detail-layout";
 import { PhotonMigration } from "@/app/components/photon-migration";
 import type { Metadata } from "next";
@@ -87,6 +89,8 @@ export default function MultimodalSpectroscopicSystemsPage() {
       note="PhD trainee, July 2023 – January 2025. The PhD was not completed; I left by choice to move into energy. Certified by ICFO with a Certificate of Advanced Training in Photonics (May 2025)."
     >
       <PhotonMigration />
+
+      <WorkflowDiagram workflow={workflows.optics} />
 
       <div className="grid gap-6 lg:grid-cols-2">
         {sections.map((section) => (

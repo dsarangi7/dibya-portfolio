@@ -1,3 +1,5 @@
+import { WorkflowDiagram } from "@/app/components/workflow-diagram";
+import { workflows } from "@/app/lib/workflows";
 import ProjectDetailLayout from "@/app/components/project-detail-layout";
 import type { Metadata } from "next";
 
@@ -25,6 +27,8 @@ export default function AiEngineeringAssistantPage() {
       description="A local retrieval-driven engineering intelligence assistant designed to support technical knowledge workflows while keeping confidential data secure."
       note="Sanitized public-safe case study: this page avoids proprietary or private company details."
     >
+      <WorkflowDiagram workflow={workflows.assistant} />
+
       <div className="grid gap-6 xl:grid-cols-[1.3fr_0.9fr]">
         <div className="space-y-8">
           <article className="border border-line bg-bg-light/50 p-8">

@@ -1,3 +1,5 @@
+import { WorkflowDiagram } from "@/app/components/workflow-diagram";
+import { workflows } from "@/app/lib/workflows";
 import ProjectDetailLayout from "@/app/components/project-detail-layout";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -66,6 +68,8 @@ export default function BomEngineeringWorkspacePage() {
           compare BOMs, and roll up part quantities from the same workspace. Select the image to open the live demo.
         </figcaption>
       </figure>
+
+      <WorkflowDiagram workflow={workflows.bom} />
 
       <div className="grid gap-6 lg:grid-cols-2">
         {sections.map((section) => (

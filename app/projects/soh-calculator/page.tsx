@@ -1,3 +1,5 @@
+import { WorkflowDiagram } from "@/app/components/workflow-diagram";
+import { workflows } from "@/app/lib/workflows";
 import ProjectDetailLayout from "@/app/components/project-detail-layout";
 import { ProjectVisual } from "@/app/components/project-visual";
 import type { Metadata } from "next";
@@ -78,6 +80,8 @@ export default function SohCalculatorPage() {
       note="Built for internal engineering use. Calculation constants, cell data, and customer details are left out; the plots here are synthetic."
     >
       <ProjectVisual kind="soh" label="Synthetic schematic: a charge window is integrated to amp-hours, start and end voltages map to state of charge through an OCV curve, and per-cell state-of-health bars feed a report." />
+
+      <WorkflowDiagram workflow={workflows.soh} />
 
       <div className="grid gap-6 lg:grid-cols-2">
         {sections.map((section) => (

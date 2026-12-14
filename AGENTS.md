@@ -81,6 +81,7 @@ app/
     story-section.tsx, research-section.tsx (videos via asset())
     toolkit-section.tsx  StackBubbles + skill lists
     stack-bubbles.tsx    physics-packed tech bubbles; groups light up; caption lists projects
+    workflow-diagram.tsx animated "How it works" schematic in every case study (data: lib/workflows.ts)
     photon-migration.tsx Monte Carlo photon "banana" animation (multimodal case study)
     booking-panel.tsx    offerings, timezone picker, calendar, slots, Cal.com/email hand-off
     footer.tsx           Contact section + footer
@@ -89,6 +90,7 @@ app/
     portfolio.ts         hero copy, story, timeline, toolkit, featuredProjects (source of truth)
     side-projects.ts     lab projects + GitHub fetch (revalidate 86400, fallbacks included)
     work-tools.ts        sanitized copy for the smaller AYK tools (only WireFlow/Wirelens get links)
+    workflows.ts         per-case-study workflow nodes, connectors and pulse routes (1000-wide viewBox)
     stack.ts             tech-stack bubbles: tool → group → projects that use it
     booking.ts           booking config: Cal.com username, host timezone/hours, offerings, prices
     slots.ts             timezone maths (no date library): zonedToUtc, bookableSlots, offsets
