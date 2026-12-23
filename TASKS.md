@@ -101,3 +101,4 @@
 - [ ] Decide whether Proposal Intelligence is the AI Engineering Assistant case study, and refresh that case study's stack if so
 - [ ] Create Cal.com account, connect Stripe, add event types `saas-consulting` and `mentoring`, set `calUsername` in app/lib/booking.ts
 - [ ] Confirm working hours, timezone, and mentoring length in app/lib/booking.ts
+- [x] Add the GA4 tag (`G-JZ92Y0YFD5`) so it loads on every page
