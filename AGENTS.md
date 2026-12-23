@@ -8,7 +8,8 @@ Dibya Jyoti Sarangi's personal engineering portfolio: a recruiter- and client-fa
 
 Live sites, both deployed from `main`:
 
-- Vercel (primary, share this one): https://dibya-portfolio-jet.vercel.app
+- Primary (share this one): https://dibyajyotisarangi.com, behind Cloudflare
+- Vercel: https://dibya-portfolio-jet.vercel.app
 - GitHub Pages (static export): https://dsarangi7.github.io/dibya-portfolio/
 
 ## 2. Hard rules
@@ -24,7 +25,7 @@ These come first and are not negotiable.
 4. **No copied artwork.** Reference images or videos Dibya shares (from Pinterest and similar) are inspiration only. Build original versions in code; never embed someone else's render, video or illustration.
 5. **No fabricated facts.** Career facts come from `docs/references` (see section 9). Ask before stating anything new about Dibya.
 6. **Changelog and tasks.** After every meaningful change, add an entry at the top of `CHANGELOG.md` and update `TASKS.md`.
-7. **Commits and pushes** happen only when Dibya asks.
+7. **Commits and pushes** happen only when Dibya asks. The weekly news run is the one standing exception: it follows `docs/NEWS_WEEKLY.md`, edits only `app/lib/news.json`, and needs no changelog entry.
 
 ## 3. Stack and commands
 
@@ -56,7 +57,7 @@ On Windows Git Bash, prefix it with `MSYS_NO_PATHCONV=1 MSYS2_ENV_CONV_EXCL='*'`
 ```
 app/
   layout.tsx            fonts (Space Grotesk, JetBrains Mono), theme init script, navbar, metadata
-  page.tsx              home: Intro → Work → Lab → Story → Research → Toolkit → Footer/Contact
+  page.tsx              home: Intro → Work → Lab → News → Story → Research → Toolkit → Footer/Contact
   globals.css           design tokens (dark + light), utility classes, component CSS
   icon.svg              favicon (battery-cell "dj" mark, adapts to color scheme)
   book/page.tsx         booking page (consulting + mentoring)
@@ -78,6 +79,7 @@ app/
     project-visual.tsx   animated SVG schematic per ProjectVisualKind
     lab-section.tsx      server component; side projects with live GitHub metadata
     lab-grid.tsx         filterable lab cards (links use .tap-target)
+    news-section.tsx     weekly updates list (data: lib/news.json)
     story-section.tsx, research-section.tsx (videos via asset())
     toolkit-section.tsx  StackBubbles + skill lists
     stack-bubbles.tsx    physics-packed tech bubbles; groups light up; caption lists projects
@@ -92,6 +94,7 @@ app/
     side-projects.ts     lab projects + GitHub fetch (revalidate 86400, fallbacks included)
     work-tools.ts        sanitized copy for the smaller AYK tools (only WireFlow/Wirelens get links)
     workflows.ts         per-case-study workflow nodes, connectors and pulse routes (1000-wide viewBox)
+    news.json, news-projects.json, news.ts  news items; allowed projects and links; typed loader
     stack.ts             tech-stack bubbles: tool → group → projects that use it
     booking.ts           booking config: Cal.com username, host timezone/hours, offerings, prices
     slots.ts             timezone maths (no date library): zonedToUtc, bookableSlots, offsets
@@ -100,6 +103,8 @@ app/
     site.ts              site origin + siteRoutes (feeds the sitemap; add new pages here)
     theme.ts, theme-script.ts  data-theme on <html>, persisted in localStorage
 docs/references/        portfolio knowledge base (profile, CV, timeline, projects, design, security)
+docs/NEWS_WEEKLY.md     weekly news run for the agent team
+scripts/check-news.mjs  validates news.json before every build
 .codex/skills/          project skills (section 8)
 .github/workflows/deploy-pages.yml
 vercel.json             disables Vercel builds for the gh-pages branch

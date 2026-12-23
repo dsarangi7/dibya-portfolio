@@ -1,0 +1,32 @@
+[
+  {
+    "id": "2026-12-22-echo-1-2-0",
+    "date": "2026-12-22",
+    "project": "echo",
+    "type": "release",
+    "title": "Echo 1.2.0 adds puzzles and a speaking coach",
+    "summary": "Six kinds of language puzzle with a daily challenge, plus a coach with role-plays you answer out loud and short study courses. Pinyin tone marks now sit over the right letter.",
+    "link": "https://echo-psi-ashen.vercel.app",
+    "sources": ["Echo@988b5e7"]
+  },
+  {
+    "id": "2026-12-18-battery-weekly-51",
+    "date": "2026-12-18",
+    "project": "battery-calculators",
+    "type": "article",
+    "title": "Battery Industry Weekly: Week 51 is out",
+    "summary": "The Week 51 edition of the battery industry round-up is live on batterycalculators.com in English, Portuguese and Chinese.",
+    "link": "https://batterycalculators.com/",
+    "sources": ["batterycalculators.com@82acbc9"]
+  },
+  {
+    "id": "2026-12-11-workflow-diagrams",
+    "date": "2026-12-11",
+    "project": "portfolio",
+    "type": "feature",
+    "title": "Animated workflow diagrams in every case study",
+    "summary": "Each of the five case studies now has a moving diagram that follows the work step by step, from raw input to final output.",
+    "link": "/#work",
+    "sources": ["dibya-portfolio@5014592"]
+  }
+]

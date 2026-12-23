@@ -9,7 +9,7 @@ export function ToolkitSection() {
   return (
     <Shell id="toolkit" className="py-24 lg:py-32">
       <SectionHeading
-        index="05"
+        index="06"
         label="Toolkit"
         title="What I work with"
         intro="The software behind the projects on this page. Bigger bubbles are tools I've used in more projects; hover or tap one to see where."

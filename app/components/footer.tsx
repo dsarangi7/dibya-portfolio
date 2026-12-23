@@ -18,7 +18,7 @@ export function Footer() {
   return (
     <>
       <Shell id="contact" className="py-24 lg:py-40">
-        <SectionTag index="06" label="Contact" />
+        <SectionTag index="07" label="Contact" />
         <h2 ref={ref} className="max-w-4xl text-[clamp(2.5rem,7vw,5.5rem)] leading-[1.05] font-medium tracking-[-0.03em] text-title">
           <DecoderText text="Let's build something" start={inView} delay={200} />
         </h2>

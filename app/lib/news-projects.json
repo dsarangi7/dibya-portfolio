@@ -1,0 +1,18 @@
+{
+  "echo": { "name": "Echo", "kind": "public", "repos": ["Echo"], "links": ["https://echo-psi-ashen.vercel.app", "https://github.com/dsarangi7/Echo"] },
+  "battery-calculators": { "name": "Battery Calculators", "kind": "public", "repos": ["batterycalculators.com"], "links": ["https://batterycalculators.com/", "https://github.com/dsarangi7/batterycalculators.com"] },
+  "calculator-sites": { "name": "Calculator sites", "kind": "public", "repos": ["theroofpitchcalculator.com", "Freight-Class-Estimator", "NoTaxOTCalculator", "ConverteCaixa"], "links": ["https://github.com/dsarangi7/"] },
+  "fleet-battery-platform": { "name": "Fleet Battery Intelligence Platform", "kind": "public", "repos": ["Fleet-Battery-Intelligence-Platform"], "links": ["https://dsarangi7.github.io/Fleet-Battery-Intelligence-Platform/", "https://github.com/dsarangi7/Fleet-Battery-Intelligence-Platform"] },
+  "soc-modelling": { "name": "SOC Modelling", "kind": "public", "repos": ["SOC-Modelling"], "links": ["https://github.com/dsarangi7/SOC-Modelling"] },
+  "dio-office": { "name": "DIO", "kind": "public", "repos": ["DIO-office"], "links": ["https://dsarangi7.github.io/DIO-office/", "https://github.com/dsarangi7/DIO-office"] },
+  "pomodoro-float": { "name": "Pomodoro Float", "kind": "public", "repos": ["Pomodoro-Float"], "links": ["https://github.com/dsarangi7/Pomodoro-Float"] },
+  "portfolio": { "name": "This portfolio", "kind": "public", "repos": ["dibya-portfolio"], "links": ["/", "https://github.com/dsarangi7/dibya-portfolio"] },
+  "wireflow": { "name": "WireFlow", "kind": "work", "repos": ["WireFlow"], "links": ["https://dsarangi7.github.io/WireFlow/"] },
+  "wirelens": { "name": "Wirelens", "kind": "work", "repos": ["Wirelens"], "links": ["https://dsarangi7.github.io/Wirelens/"] },
+  "rack-configurator": { "name": "Battery rack configurator", "kind": "work", "repos": [], "links": [] },
+  "inspection-checker": { "name": "Drawing-to-inspection checker", "kind": "work", "repos": ["DrawCheck"], "links": [] },
+  "bess-sizing": { "name": "Pre-sales BESS sizing tool", "kind": "work", "repos": [], "links": [] },
+  "engineering-copilot": { "name": "Application engineering copilot", "kind": "work", "repos": [], "links": [] },
+  "bom-workspace": { "name": "BOM Engineering Workspace", "kind": "work", "repos": [], "links": ["/projects/bom-engineering-workspace"] },
+  "soh-calculator": { "name": "SOH Calculator", "kind": "work", "repos": [], "links": ["/projects/soh-calculator"] }
+}

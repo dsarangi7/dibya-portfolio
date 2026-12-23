@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23 (News section with a weekly update process)
+- Added a News section between Lab and Story ("What I shipped lately") with a nav link. It shows the five newest items; older ones fold away. The later sections are renumbered. First three items: Echo 1.2.0, Battery Industry Weekly week 51, and the case-study workflow diagrams.
+- Items live in `app/lib/news.json`. `scripts/check-news.mjs` runs before every build and stops it if an entry has a wrong format, an unlisted project or link, or text that looks like internal detail (part or drawing numbers, IP addresses, file paths). Work tools also need the date Dibya approved the wording.
+- `docs/NEWS_WEEKLY.md` holds the weekly instructions for the agent team. `.github/workflows/check-pr.yml` checks every pull request; `news/` branches may change `news.json` only.
+- The desktop nav rail uses tighter spacing on short screens so the extra link fits.
+
 ## 2026-12-23 (Google Analytics 4)
 - Added the GA4 Google tag (`gtag.js`) for measurement ID `G-JZ92Y0YFD5` on every page, using Next.js `@next/third-parties` `GoogleAnalytics` in the root layout. No Google Tag Manager container. Visible page content is unchanged. This branch also includes the custom-domain canonical URL fix.
 

@@ -98,6 +98,8 @@
 - [x] Brighter light theme (near-white with violet cast) and violet cursor glow
 - [x] Point production canonical, Open Graph, robots.txt, and sitemap URLs at https://dibyajyotisarangi.com
 - [x] Hero cell clear of the headline; neon animated lightning bolt
+- [x] News section fed by app/lib/news.json, with checker and weekly agent instructions
+- [ ] Start the weekly news run with the agent team (docs/NEWS_WEEKLY.md)
 - [ ] Confirm application engineering copilot details (stack, status, outcome)
 - [ ] Decide whether Proposal Intelligence is the AI Engineering Assistant case study, and refresh that case study's stack if so
 - [ ] Create Cal.com account, connect Stripe, add event types `saas-consulting` and `mentoring`, set `calUsername` in app/lib/booking.ts

@@ -15,6 +15,7 @@ import { ThemeToggle } from "@/app/components/theme-toggle";
 export const navLinks = [
   { label: "Work", href: "/#work" },
   { label: "Lab", href: "/#lab" },
+  { label: "News", href: "/#news" },
   { label: "Story", href: "/#story" },
   { label: "Research", href: "/#research" },
   { label: "Contact", href: "/#contact" },
@@ -99,7 +100,7 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   aria-current={current ? "location" : undefined}
-                  className={`group relative inline-flex items-center p-4 text-[15px] font-medium leading-none transition-colors duration-300 ${
+                  className={`group relative inline-flex items-center p-4 [@media(max-height:760px)]:pt-2 [@media(max-height:760px)]:pb-2 text-[15px] font-medium leading-none transition-colors duration-300 ${
                     current ? "text-title" : "text-body hover:text-title"
                   }`}
                 >

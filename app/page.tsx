@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Intro } from "@/app/components/intro";
 import { WorkSection } from "@/app/components/work-section";
 import { LabSection } from "@/app/components/lab-section";
+import { NewsSection } from "@/app/components/news-section";
 import { StorySection } from "@/app/components/story-section";
 import { ResearchSection } from "@/app/components/research-section";
 import { ToolkitSection } from "@/app/components/toolkit-section";
@@ -29,6 +30,7 @@ export default function Home() {
       <Intro />
       <WorkSection />
       <LabSection />
+      <NewsSection />
       <StorySection />
       <ResearchSection />
       <ToolkitSection />

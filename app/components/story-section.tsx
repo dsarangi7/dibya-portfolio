@@ -55,7 +55,7 @@ export function StorySection() {
     <Shell id="story" className="pt-24 pb-24 lg:pt-32 lg:pb-32">
       <div ref={pinRef} className="relative lg:h-[250vh]">
         <div className="lg:hidden">
-          <SectionHeading index="03" label="Story" title={story.greeting} />
+          <SectionHeading index="04" label="Story" title={story.greeting} />
         </div>
         <div className="lg:sticky lg:top-0 lg:flex lg:h-svh lg:items-center">
           <div className="grid w-full items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
@@ -64,7 +64,7 @@ export function StorySection() {
             </div>
             <div>
               <div className="hidden lg:block">
-                <SectionHeading index="03" label="Story" title={story.greeting} />
+                <SectionHeading index="04" label="Story" title={story.greeting} />
               </div>
               <div className="space-y-5 lg:-mt-6">
                 {story.paragraphs.map((paragraph, i) => (

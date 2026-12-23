@@ -50,7 +50,7 @@ export function ResearchSection() {
   return (
     <Shell id="research" className="py-24 lg:py-32">
       <SectionHeading
-        index="04"
+        index="05"
         label="Research"
         title="Where the rigour comes from"
         intro="Before batteries I worked on light in tissue: hybrid time-domain and diffuse correlation spectroscopy for thyroid screening in ICFO's Medical Optics group, with Hospital Clínic Barcelona. I still use the same habits every day: calibrate first, distrust a clean result, and write down the method."
