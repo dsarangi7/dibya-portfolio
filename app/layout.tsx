@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { CursorBlob } from "@/app/components/cursor-blob";
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
@@ -6,6 +7,8 @@ import { Navbar } from "@/app/components/navbar";
 import { Providers } from "@/app/components/providers";
 import { siteUrl } from "@/app/lib/site";
 import { themeInitScript } from "@/app/lib/theme-script";
+
+const gaMeasurementId = "G-JZ92Y0YFD5";
 
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 const code = JetBrains_Mono({ subsets: ["latin"], variable: "--font-code", display: "swap" });
@@ -83,6 +86,7 @@ export default function RootLayout({
         </Providers>
         <CursorBlob />
       </body>
+      <GoogleAnalytics gaId={gaMeasurementId} />
     </html>
   );
 }
