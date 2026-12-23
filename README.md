@@ -60,4 +60,4 @@ Use sanitized summaries and public research references only.
 
 The project is ready for static-friendly Next.js deployment on Vercel or another Node-compatible host.
 
-Set `NEXT_PUBLIC_SITE_URL` in the deployment environment if you want Open Graph metadata to resolve to the production domain. If it is not set, metadata falls back to `http://localhost:3000` during local builds.
+Canonical URLs, Open Graph `og:url`, `robots.txt`, and the sitemap all come from `app/lib/site.ts`. Production uses `https://dibyajyotisarangi.com`. Set `NEXT_PUBLIC_SITE_URL` only when a build must advertise a different origin, such as the GitHub Pages export. Do not use `VERCEL_URL`: that hostname is unique to each deployment and would bake a preview host into production metadata.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23 (Custom-domain canonical URLs)
+- Production canonical tags, `og:url`, the `robots.txt` Sitemap line, and every sitemap `<loc>` now use `https://dibyajyotisarangi.com`.
+- `app/lib/site.ts` is the single site-URL source. Builds no longer fall back to `VERCEL_URL`, which is a unique preview hostname and had been baked into the live production metadata.
+
 ## 2026-12-14 (Brighter light theme and cursor glow)
 - Light theme retuned from a cool blue-grey to clean near-white paper with a faint violet cast; panels, raised surfaces and text pick up the same tint. Dark theme unchanged.
 - Hero sphere in light mode now shades from porcelain white to soft lavender instead of teal-grey.
