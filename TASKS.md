@@ -96,6 +96,7 @@
 - [ ] Push the matching GitHub profile README update (BOM row, title, banner) once approved
 - [x] Animated workflow diagram in each case study
 - [x] Brighter light theme (near-white with violet cast) and violet cursor glow
+- [x] Point production canonical, Open Graph, robots.txt, and sitemap URLs at https://dibyajyotisarangi.com
 - [x] Hero cell clear of the headline; neon animated lightning bolt
 - [ ] Confirm application engineering copilot details (stack, status, outcome)
 - [ ] Decide whether Proposal Intelligence is the AI Engineering Assistant case study, and refresh that case study's stack if so

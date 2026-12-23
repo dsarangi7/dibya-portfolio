@@ -1,7 +1,11 @@
 # Changelog
 
 ## 2026-12-23 (Google Analytics 4)
-- Added the GA4 Google tag (`gtag.js`) for measurement ID `G-JZ92Y0YFD5` on every page, using Next.js `@next/third-parties` `GoogleAnalytics` in the root layout. No Google Tag Manager container. Canonical URLs, metadata, sitemap, and visible page content are unchanged.
+- Added the GA4 Google tag (`gtag.js`) for measurement ID `G-JZ92Y0YFD5` on every page, using Next.js `@next/third-parties` `GoogleAnalytics` in the root layout. No Google Tag Manager container. Visible page content is unchanged. This branch also includes the custom-domain canonical URL fix.
+
+## 2026-12-23 (Custom-domain canonical URLs)
+- Production canonical tags, `og:url`, the `robots.txt` Sitemap line, and every sitemap `<loc>` now use `https://dibyajyotisarangi.com`.
+- `app/lib/site.ts` is the single site-URL source. Builds no longer fall back to `VERCEL_URL`, which is a unique preview hostname and had been baked into the live production metadata.
 
 ## 2026-12-14 (Brighter light theme and cursor glow)
 - Light theme retuned from a cool blue-grey to clean near-white paper with a faint violet cast; panels, raised surfaces and text pick up the same tint. Dark theme unchanged.
