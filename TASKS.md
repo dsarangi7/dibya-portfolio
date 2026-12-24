@@ -99,6 +99,7 @@
 - [x] Point production canonical, Open Graph, robots.txt, and sitemap URLs at https://dibyajyotisarangi.com
 - [x] Hero cell clear of the headline; neon animated lightning bolt
 - [x] News section fed by app/lib/news.json, with checker and weekly agent instructions
+- [ ] Confirm that dibyajyotisarangi.com (Cloudflare) deploys automatically from main
 - [ ] Start the weekly news run with the agent team (docs/NEWS_WEEKLY.md)
 - [ ] Confirm application engineering copilot details (stack, status, outcome)
 - [ ] Decide whether Proposal Intelligence is the AI Engineering Assistant case study, and refresh that case study's stack if so

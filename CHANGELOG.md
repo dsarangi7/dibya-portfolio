@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-24 (Corrected deploy notes for the main domain)
+- `AGENTS.md` and `docs/NEWS_WEEKLY.md` now say that dibyajyotisarangi.com is a separate Cloudflare copy that can update later than Vercel and GitHub Pages. The weekly run waits and rechecks instead of purging the cache or reverting.
+
 ## 2026-12-23 (News section with a weekly update process)
 - Added a News section between Lab and Story ("What I shipped lately") with a nav link. It shows the five newest items; older ones fold away. The later sections are renumbered. First three items: Echo 1.2.0, Battery Industry Weekly week 51, and the case-study workflow diagrams.
 - Items live in `app/lib/news.json`. `scripts/check-news.mjs` runs before every build and stops it if an entry has a wrong format, an unlisted project or link, or text that looks like internal detail (part or drawing numbers, IP addresses, file paths). Work tools also need the date Dibya approved the wording.

@@ -6,11 +6,11 @@ The primary instruction file for any agent working on this repository. Read it f
 
 Dibya Jyoti Sarangi's personal engineering portfolio: a recruiter- and client-facing site presenting Dibya as a **Mid-Level Battery Data Analytics Engineer** (marine lithium-ion battery systems, battery analytics, engineering AI) with a physics, applied-optics and biomedical-photonics research background. It also sells two bookable sessions (consulting and mentoring) on `/book`.
 
-Live sites, both deployed from `main`:
+Live sites:
 
-- Primary (share this one): https://dibyajyotisarangi.com, behind Cloudflare
-- Vercel: https://dibya-portfolio-jet.vercel.app
-- GitHub Pages (static export): https://dsarangi7.github.io/dibya-portfolio/
+- Primary (share this one): https://dibyajyotisarangi.com, served by Cloudflare. It can lag behind `main` (section 5).
+- Vercel: https://dibya-portfolio-jet.vercel.app, deployed from `main`
+- GitHub Pages (static export): https://dsarangi7.github.io/dibya-portfolio/, deployed from `main`
 
 ## 2. Hard rules
 
@@ -113,6 +113,7 @@ public/                 portrait, two research videos, EOS dashboard image
 
 ## 5. Deployment
 
+- **Primary domain (Cloudflare)**: a separate copy that can lag behind `main`. On 2026-12-23 it still served an older build several minutes after Vercel and GitHub Pages had updated; by 2026-12-24 it was current. The old response was not a cache hit, so a cache purge does not help. Whether it deploys automatically is not confirmed; record it here once known. Never assume a push has reached it: check the page source.
 - **Vercel**: Git integration. Every push to `main` deploys to production. No config beyond `vercel.json`.
 - **GitHub Pages**: `.github/workflows/deploy-pages.yml` runs on each push to `main`.
   - Build: Node 24, `npm install` (not `npm ci`, which fails on platform-specific optional dependencies), lint, static export.
