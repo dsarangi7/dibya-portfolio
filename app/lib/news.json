@@ -10,6 +10,16 @@
     "sources": ["Echo@988b5e7"]
   },
   {
+    "id": "2026-12-21-wireflow-wire-lengths",
+    "date": "2026-12-21",
+    "project": "wireflow",
+    "type": "feature",
+    "title": "WireFlow now shows wire lengths",
+    "summary": "A Length button on the wiring sheet shows every wire's length in millimetres.",
+    "link": "https://dsarangi7.github.io/WireFlow/",
+    "approvedOn": "2026-12-24"
+  },
+  {
     "id": "2026-12-18-battery-weekly-51",
     "date": "2026-12-18",
     "project": "battery-calculators",
