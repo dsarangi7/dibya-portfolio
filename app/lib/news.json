@@ -1,5 +1,30 @@
 [
   {
+    "id": "2026-12-25-echo-1-4-0",
+    "date": "2026-12-25",
+    "project": "echo",
+    "type": "release",
+    "title": "Echo 1.4.0 turns puzzles into a walk through China",
+    "summary": "Every four right answers move you one step along a trail from the tea hills to the Great Wall and the snow mountain, with a red seal for each step. Puzzles you solved before already count.",
+    "link": "https://echo-psi-ashen.vercel.app",
+    "sources": [
+      "Echo@bc94d8a",
+      "Echo@3b64121"
+    ]
+  },
+  {
+    "id": "2026-12-25-battery-weekly-52",
+    "date": "2026-12-25",
+    "project": "battery-calculators",
+    "type": "article",
+    "title": "Battery Industry Weekly: Week 52 is out",
+    "summary": "The Week 52 edition of the battery industry round-up is live on batterycalculators.com in English, Portuguese and Chinese.",
+    "link": "https://batterycalculators.com/",
+    "sources": [
+      "batterycalculators.com@18f62ba"
+    ]
+  },
+  {
     "id": "2026-12-22-echo-1-2-0",
     "date": "2026-12-22",
     "project": "echo",
