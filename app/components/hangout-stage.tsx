@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { DotCat } from "@/app/components/dot-cat";
 
-/** A dot cat walks in and sits on the booking button. */
+/** A dot cat walks in as the visitor scrolls and sits on the booking button. */
 export function HangoutStage() {
   return (
     <section aria-label="Book a session" className="relative my-10 flex flex-col items-center sm:my-16">
@@ -17,7 +17,7 @@ export function HangoutStage() {
         Let&apos;s hangout!
       </Link>
       <p className="mt-4 text-center font-mono text-xs text-muted">
-        Consulting for battery & energy teams · mentoring in energy & AI
+        Consulting for battery & energy teams · mentoring for PhDs moving to industry
       </p>
     </section>
   );

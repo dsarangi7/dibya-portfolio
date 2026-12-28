@@ -103,6 +103,8 @@
 - [ ] Start the weekly news run with the agent team (docs/NEWS_WEEKLY.md)
 - [ ] Confirm application engineering copilot details (stack, status, outcome)
 - [ ] Decide whether Proposal Intelligence is the AI Engineering Assistant case study, and refresh that case study's stack if so
+- [x] Scroll-driven dot cat with a swinging tail; faster pedestrian signal
+- [x] Rewrite the mentoring offer on /book for PhD students moving to industry
 - [ ] Create Cal.com account, connect Stripe, add event types `saas-consulting` and `mentoring`, set `calUsername` in app/lib/booking.ts
 - [ ] Confirm working hours, timezone, and mentoring length in app/lib/booking.ts
 - [x] Add the GA4 tag (`G-JZ92Y0YFD5`) so it loads on every page

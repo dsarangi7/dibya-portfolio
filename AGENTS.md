@@ -71,10 +71,10 @@ app/
     intro.tsx            hero (rotating disciplines, displacement sphere)
     work-section.tsx     "Signals, systems, tools": SignalWalker beside the heading,
                          project cards; WorkTools + HangoutStage inserted before the multimodal card
-    signal-walker.tsx    canvas pedestrian signal; dot-matrix figure jumps red → amber → green
+    signal-walker.tsx    canvas pedestrian signal; dot-matrix figure jumps red → amber → green (4.6 s loop)
     work-tools.tsx       "Also built at AYK Energy" grid of six smaller tools (data: lib/work-tools.ts)
     hangout-stage.tsx    DotCat + "Let's hangout!" button → /book
-    dot-cat.tsx          canvas glowing dot cat: dots assemble, walks in, sits on the button
+    dot-cat.tsx          canvas glowing dot cat: scroll position drives its walk; sits on the button, swings its tail
     project-summary.tsx  featured project row (stack line when project.stack is set)
     project-visual.tsx   animated SVG schematic per ProjectVisualKind
     lab-section.tsx      server component; side projects with live GitHub metadata
@@ -149,7 +149,7 @@ public/                 portrait, two research videos, EOS dashboard image
 
 - **Offerings** (`app/lib/booking.ts`):
   - SaaS for battery & energy providers: USD 300, 60 min, showcasing WireFlow, Wirelens, the SOH Calculator and the BOM workspace.
-  - Mentoring: careers in energy & AI. USD 49, 45 min (length not yet confirmed).
+  - PhD to industry: career transition session (id `mentoring`), for PhD students and researchers. USD 49, 45 min (length not yet confirmed).
 - **Availability** comes from host working hours, not a live calendar:
   - `hostTimeZone: "Europe/Madrid"`, Mon–Fri 09:00–18:00 (assumed; awaiting Dibya's confirmation);
   - 24 h notice, 60-day horizon.

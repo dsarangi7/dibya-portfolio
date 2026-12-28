@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-29 (Scroll-driven cat, faster signal)
+- Redrew the dot cat as a jointed figure with a real cat silhouette. It now walks as the page scrolls, stops when scrolling stops, turns back when scrolling reverses, and sits facing the visitor in the middle, swinging its tail.
+- The pedestrian signal starts its jump at once and shows the whole trip (red, amber, green, back to red) in about 3.5 seconds; the loop is 4.6 seconds instead of 10.5. It starts when half of it is on screen, so the first jump isn't missed.
+
+## 2026-12-29 (Mentoring offer for PhD students)
+- The mentoring session on `/book` is now "PhD to industry: career transition session", covering industry R&D versus academia, the industry CV, and GitHub projects. Price, length and the Cal.com slug are unchanged. The page description and the line under the "Let's hangout!" button match.
+
 ## 2026-12-24 (Corrected deploy notes for the main domain)
 - `AGENTS.md` and `docs/NEWS_WEEKLY.md` now say that dibyajyotisarangi.com is a separate Cloudflare copy that can update later than Vercel and GitHub Pages. The weekly run waits and rechecks instead of purging the cache or reverting.
 

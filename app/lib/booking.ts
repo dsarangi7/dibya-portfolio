@@ -63,15 +63,15 @@ export const offerings: Offering[] = [
   {
     id: "mentoring",
     calSlug: "mentoring",
-    title: "Mentoring: careers in energy & AI",
+    title: "PhD to industry: career transition session",
     price: 49,
     minutes: 45,
     summary:
-      "For students and professionals moving into the energy sector or AI engineering. I moved from a physics PhD track into marine batteries, and I'm happy to share what worked.",
+      "For PhD students and researchers thinking about industry. I left a PhD in photonics before finishing and moved into battery R&D, so we can talk honestly about whether to move, when, and how.",
     points: [
-      "Breaking into battery and energy R&D",
-      "Building an AI and data portfolio that gets noticed",
-      "CV, interview, and career-switch advice",
+      "What industry R&D is really like, and how it differs from academia",
+      "Turning your academic CV into an industry CV",
+      "A GitHub profile and projects that show you can do the job",
     ],
   },
 ];

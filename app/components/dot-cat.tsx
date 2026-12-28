@@ -1,101 +1,193 @@
 "use client";
 
 /**
- * A cat made of glowing dots. The dots fly in and assemble the cat at the left,
- * it walks to the centre, and sits down on top of whatever is placed under the
- * canvas (the "Let's hangout!" button). Original drawing: the cat is built from
- * simple shapes, rasterised to a coarse grid, and each grid cell becomes a dot.
+ * A cat made of glowing dots that walks as the visitor scrolls. Scroll position
+ * sets where it should be; it walks there with planted feet, stands still when
+ * scrolling stops, turns round when scrolling reverses, and sits down facing
+ * the visitor once it reaches the middle (on top of the "Let's hangout!" button).
+ * Original drawing: a small jointed skeleton, rasterised to a coarse grid where
+ * brightness becomes dot size.
  */
 import { useEffect, useRef } from "react";
 
-// Shapes in cat units: 100 wide, ground at y = 56, facing right.
-type Ell = [number, number, number, number, number]; // cx, cy, rx, ry, rotation
-type Line = [number, number, number, number, number]; // x1, y1, x2, y2, width
-type Curve = [number, number, number, number, number, number, number]; // x0,y0,cx,cy,x1,y1,width
-type Tri = [number, number, number, number, number, number];
-type Shape = { ell: Ell[]; neck: number[]; ears: Tri[]; legs: Line[]; tail: Curve; eye: [number, number] };
+type P = [number, number];
 
+// Cat units: about 90 wide, ground at y = 56, facing right, middle at x = 48.
 const GROUND = 56;
-
-function walkShape(phase: number, sway: number): Shape {
-  const bob = Math.sin(phase * 2) * 0.8;
-  const leg = (hx: number, a: number): Line => {
-    const lift = Math.max(0, Math.sin(a)) * 3.2; // foot lifts while swinging forward
-    return [hx, 36 + bob, hx + Math.sin(a) * 7, GROUND - lift, 4.4];
-  };
-  return {
-    ell: [
-      [48, 33 + bob, 25, 10.5, 0], // body
-      [32, 32 + bob, 11, 10, 0], // rump
-      [66, 31 + bob, 9, 10, 0], // chest
-      [78, 18 + bob, 8.5, 7.5, 0], // head
-      [85.5, 20.5 + bob, 3.6, 2.6, 0], // muzzle
-    ],
-    neck: [64, 25 + bob, 72, 15 + bob, 81, 21 + bob, 72, 35 + bob],
-    ears: [
-      [71.5, 14 + bob, 73.5, 3.5 + bob, 78.5, 11 + bob],
-      [78, 11 + bob, 82.5, 4 + bob, 84.5, 14 + bob],
-    ],
-    legs: [
-      leg(66, phase),
-      leg(61, phase + Math.PI),
-      leg(35, phase + Math.PI),
-      leg(30, phase),
-    ],
-    tail: [25, 29 + bob, 9, 27 + sway, 6, 11 + sway * 0.6, 4],
-    eye: [80.5, 16.5 + bob],
-  };
-}
-
-function sitShape(sway: number): Shape {
-  return {
-    ell: [
-      [50, 37, 14, 17, -0.45], // torso, leaning up
-      [42, 46, 15, 11, 0], // haunch
-      [59, 33, 8, 11, 0], // chest
-      [66, 12, 8.5, 7.5, 0], // head
-      [73.5, 14.5, 3.6, 2.6, 0], // muzzle
-    ],
-    neck: [55, 25, 61, 9, 70, 14, 64, 32],
-    ears: [
-      [59.5, 8, 61.5, -2.5, 66.5, 5],
-      [66, 5, 70.5, -2, 72.5, 8],
-    ],
-    legs: [
-      [61, 38, 62, GROUND, 4.4],
-      [57, 40, 57.5, GROUND, 4.4],
-      [44, 52, 56, 54.8, 4],
-      [41, 51, 52, 53.8, 4],
-    ],
-    tail: [30, 50, 36, 59 + sway * 0.15, 62 + sway * 0.25, 56, 4],
-    eye: [68.5, 10.5],
-  };
-}
+const MID = 48;
+const STRIDE = 24; // distance covered by one full step cycle
+const STANCE = 0.6; // share of the cycle a foot stays planted
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const blendArr = <T extends number[]>(a: T, b: T, t: number) => a.map((v, i) => lerp(v, b[i], t)) as T;
-function blend(a: Shape, b: Shape, t: number): Shape {
-  return {
-    ell: a.ell.map((e, i) => blendArr(e, b.ell[i], t)),
-    neck: blendArr(a.neck, b.neck, t),
-    ears: a.ears.map((e, i) => blendArr(e, b.ears[i], t)),
-    legs: a.legs.map((e, i) => blendArr(e, b.legs[i], t)),
-    tail: blendArr(a.tail, b.tail, t),
-    eye: blendArr(a.eye, b.eye, t),
-  };
+const mixP = (a: P, b: P, t: number): P => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
+const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
+const smooth = (t: number) => t * t * (3 - 2 * t);
+
+/** Foot offset from its resting point at a phase (0–1) of the step cycle. */
+function step(phase: number): P {
+  const p = ((phase % 1) + 1) % 1;
+  const reach = (STRIDE * STANCE) / 2;
+  if (p < STANCE) return [lerp(reach, -reach, p / STANCE), 0];
+  const s = (p - STANCE) / (1 - STANCE);
+  return [lerp(-reach, reach, smooth(s)), -Math.sin(s * Math.PI) * 5];
 }
 
-const smooth = (t: number) => t * t * (3 - 2 * t);
-const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
-const hash = (x: number, y: number) => {
-  const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
-  return s - Math.floor(s);
+/** Middle joint of a two-bone limb; `bend` picks the side it folds to. */
+function joint(a: P, b: P, l1: number, l2: number, bend: number): P {
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  const d = Math.min(l1 + l2 - 0.01, Math.max(0.01, Math.hypot(dx, dy)));
+  const along = (l1 * l1 - l2 * l2 + d * d) / (2 * d);
+  const off = Math.sqrt(Math.max(0, l1 * l1 - along * along)) * bend;
+  return [a[0] + (dx * along - dy * off) / d, a[1] + (dy * along + dx * off) / d];
+}
+
+const TAIL_WALK: P[] = [[24, 30], [16, 29], [9, 24], [6, 16], [8, 8]];
+const TAIL_SIT: P[] = [[35, 51], [26, 53], [17, 49], [14, 40], [17, 31]];
+
+type Pose = {
+  dist: number; // distance walked, drives the gait
+  gait: number; // 0 standing, 1 full stride
+  sit: number; // 0 on four legs, 1 sitting and facing the visitor
+  time: number; // seconds, for the tail and blinking
 };
 
-// Timeline, seconds.
-const ASSEMBLE = 0.9;
-const WALK_END = 4.6;
-const SIT_END = 5.4;
+/** Draw the cat in cat units. Grey level is brightness; transparent is empty. */
+function drawCat(m: CanvasRenderingContext2D, { dist, gait, sit, time }: Pose) {
+  const grey = (v: number) => {
+    const g = Math.round(clamp01(v) * 255);
+    return `rgb(${g},${g},${g})`;
+  };
+  const dot = (c: P, r: number) => {
+    m.beginPath();
+    m.arc(c[0], c[1], r, 0, Math.PI * 2);
+    m.fill();
+  };
+  /** Tapered limb: the hull of two circles. */
+  const limb = (a: P, ra: number, b: P, rb: number) => {
+    const d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    dot(a, ra);
+    dot(b, rb);
+    if (d <= Math.abs(ra - rb)) return;
+    const base = Math.atan2(b[1] - a[1], b[0] - a[0]);
+    const t = Math.acos((ra - rb) / d);
+    m.beginPath();
+    m.moveTo(a[0] + Math.cos(base + t) * ra, a[1] + Math.sin(base + t) * ra);
+    m.lineTo(b[0] + Math.cos(base + t) * rb, b[1] + Math.sin(base + t) * rb);
+    m.lineTo(b[0] + Math.cos(base - t) * rb, b[1] + Math.sin(base - t) * rb);
+    m.lineTo(a[0] + Math.cos(base - t) * ra, a[1] + Math.sin(base - t) * ra);
+    m.closePath();
+    m.fill();
+  };
+
+  const cycle = dist / STRIDE;
+  const bob = Math.sin(cycle * Math.PI * 4) * 0.6 * gait;
+  const breathe = Math.sin(time * 1.8) * 0.35 * (1 - gait);
+  const hip = mixP([31, 32 + bob], [41, 45], sit);
+  const mid = mixP([46, 33 + bob], [47, 37], sit);
+  const chest = mixP([60, 31.5 - bob], [53, 29 - breathe], sit);
+  const head = mixP([75.5, 20.5 - bob * 0.6], [55, 11.5 - breathe], sit);
+
+  const foreleg = (phase: number, far: number) => {
+    const [ox, oy] = step(cycle + phase);
+    const top: P = [chest[0] + 0.5, chest[1] + 4];
+    const foot = mixP([61 + far * 2 + ox * gait, GROUND - 1.6 + oy * gait], [56.5 + far * 4.5, GROUND - 1.6], sit);
+    const elbow = joint(top, foot, 10.5, 11.5, 1);
+    limb(top, 4.4, elbow, 2.9);
+    limb(elbow, 2.7, foot, 1.9);
+    limb(foot, 1.8, [foot[0] + 2.2, foot[1] + 0.1], 1.6);
+  };
+  const hindleg = (phase: number, far: number) => {
+    const [ox, oy] = step(cycle + phase);
+    const foot = mixP([28 + far * 2 + ox * gait, GROUND - 1.6 + oy * gait], [49 + far * 3, GROUND - 1.6], sit);
+    const top: P = [hip[0] - 0.5, hip[1] + 2];
+    const hock = mixP([foot[0] - 3.4, foot[1] - 7.2 + oy * 0.3 * gait], [41, GROUND - 2.4], sit);
+    const knee = joint(top, hock, 10, 9, -1);
+    limb(top, 7, knee, 4.2);
+    limb(knee, 3.8, hock, 2.1);
+    limb(hock, 2, foot, 1.8);
+    limb(foot, 1.8, [foot[0] + 2.4, foot[1] + 0.1], 1.6);
+  };
+
+  // Far legs, in shadow.
+  m.fillStyle = grey(0.36);
+  hindleg(0.5, 1);
+  foreleg(0.75, 1);
+
+  // Tail: a tapering chain. A small wave while walking, a full side-to-side swing once seated.
+  m.fillStyle = grey(0.62);
+  let last: P | null = null;
+  const N = 28;
+  for (let i = 0; i <= N; i++) {
+    const u = (i / N) * (TAIL_WALK.length - 1);
+    const k = Math.min(TAIL_WALK.length - 2, Math.floor(u));
+    const at = (j: number) => {
+      const n = Math.min(TAIL_WALK.length - 1, Math.max(0, j));
+      return mixP(TAIL_WALK[n], TAIL_SIT[n], sit);
+    };
+    const [a, b, c, d] = [at(k - 1), at(k), at(k + 1), at(k + 2)];
+    const f = u - k;
+    const cr = (q: 0 | 1) =>
+      0.5 * (2 * b[q] + (c[q] - a[q]) * f + (2 * a[q] - 5 * b[q] + 4 * c[q] - d[q]) * f * f + (3 * b[q] - a[q] - 3 * c[q] + d[q]) * f * f * f);
+    const s = i / N;
+    const swing = Math.sin(time * 2.6 - s * 1.3) * Math.pow(s, 1.6);
+    const p: P = [
+      cr(0) + lerp(Math.sin(time * 1.7 - s * 2.6) * 3.4 * s * s, swing * 9, sit),
+      cr(1) + bob * (1 - s) + Math.abs(swing) * 2.2 * sit,
+    ];
+    if (last) limb(last, lerp(2.7, 1.7, s), p, lerp(2.7, 1.7, s));
+    last = p;
+  }
+
+  // Body, lit from above.
+  const shade = m.createLinearGradient(0, lerp(22, 20, sit), 0, lerp(43, 56, sit));
+  shade.addColorStop(0, grey(0.9));
+  shade.addColorStop(0.5, grey(0.68));
+  shade.addColorStop(1, grey(0.44));
+  m.fillStyle = shade;
+  limb(hip, lerp(9.4, 11, sit), mid, lerp(8.8, 10.6, sit));
+  limb(mid, lerp(8.8, 10.6, sit), chest, lerp(9.2, 8.4, sit));
+  limb(chest, lerp(7, 7.6, sit), [lerp(head[0] - 3, head[0], sit), head[1] + 3], lerp(4.6, 6, sit));
+
+  // Near legs. When sitting, the haunch reads as a brighter curve on the body.
+  m.fillStyle = grey(0.74);
+  hindleg(0, 0);
+  m.fillStyle = grey(0.86);
+  foreleg(0.25, 0);
+
+  // Head, turning from profile to face the visitor as the cat sits.
+  const turn = smooth(clamp01((sit - 0.35) / 0.65));
+  const [hx, hy] = head;
+  const tri = (a: P, b: P, c: P) => {
+    m.beginPath();
+    m.moveTo(hx + a[0], hy + a[1]);
+    m.lineTo(hx + b[0], hy + b[1]);
+    m.lineTo(hx + c[0], hy + c[1]);
+    m.closePath();
+    m.fill();
+  };
+  const oval = (x: number, y: number, rx: number, ry: number) => {
+    m.beginPath();
+    m.ellipse(hx + x, hy + y, Math.max(0.01, rx), Math.max(0.01, ry), 0, 0, Math.PI * 2);
+    m.fill();
+  };
+  m.fillStyle = grey(lerp(0.6, 0.95, turn));
+  tri(mixP([0.5, -6], [1.6, -6.6], turn), mixP([5.2, -13], [7.8, -14.2], turn), mixP([6.4, -4.5], [8.8, -2.5], turn));
+  m.fillStyle = grey(0.95);
+  tri(mixP([-6.6, -3.5], [-8.8, -2.5], turn), mixP([-3.6, -14.2], [-7.8, -14.2], turn), mixP([1.4, -6.4], [-1.6, -6.6], turn));
+  oval(0, 0, lerp(8.8, 9.6, turn), lerp(8.2, 8, turn));
+  m.fillStyle = grey(1);
+  oval(lerp(6.2, 0, turn), 3, lerp(3.6, 4.4, turn), lerp(3, 3.2, turn));
+
+  // Eyes, nose and inner ears are gaps in the dots. The cat blinks now and then.
+  const b = time % 4.2;
+  const open = b < 0.16 ? 0.2 : 1;
+  m.globalCompositeOperation = "destination-out";
+  oval(lerp(3.4, -4, turn), -1, lerp(1.2, 1.7, turn), lerp(1.4, 1.9, turn) * open);
+  if (turn > 0.3) oval(lerp(8, 4, turn), -1, 1.7 * turn, 1.9 * turn * open);
+  oval(lerp(9.4, 0, turn), lerp(1.6, 2.2, turn), lerp(0.9, 1.3, turn), 0.8);
+  m.globalCompositeOperation = "source-over";
+}
 
 export function DotCat({ className = "" }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -119,10 +211,18 @@ export function DotCat({ className = "" }: { className?: string }) {
     let cell = 3; // px per dot
     let cols = 0;
     let rows = 0;
-    let started = 0; // time the show started; 0 = not yet in view
     let raf = 0;
     let visible = false;
-    let walked = 0; // distance walked, drives the gait
+    let prev = 0;
+
+    // Walking state, in cat units measured from the middle of the stage.
+    let x = 0;
+    let dist = 0;
+    let gait = 0;
+    let sit = 1;
+    let sitting = true;
+    let facing = 1;
+    let heading = 1;
 
     const resize = () => {
       const r = canvas.getBoundingClientRect();
@@ -130,10 +230,10 @@ export function DotCat({ className = "" }: { className?: string }) {
       dpr = Math.min(2, window.devicePixelRatio || 1);
       W = r.width;
       H = r.height;
-      canvas.width = layer.width = W * dpr;
-      canvas.height = layer.height = H * dpr;
-      unit = Math.min((H * 0.94) / 60, (W * 0.62) / 100);
-      cell = Math.max(2.4, unit * 1.15);
+      canvas.width = layer.width = Math.round(W * dpr);
+      canvas.height = layer.height = Math.round(H * dpr);
+      unit = Math.min((H * 0.92) / 60, (W * 0.66) / 100);
+      cell = Math.max(2, unit * 0.82);
       cols = Math.ceil(W / cell);
       rows = Math.ceil(H / cell);
       mask.width = cols;
@@ -141,112 +241,88 @@ export function DotCat({ className = "" }: { className?: string }) {
       return true;
     };
 
-    const drawShape = (s: Shape, ox: number, oy: number, k: number) => {
-      // ox/oy: where cat unit (0, 0) lands, in grid cells; k: cells per unit.
-      m.setTransform(k, 0, 0, k, ox, oy);
-      m.fillStyle = "#fff";
-      m.strokeStyle = "#fff";
-      m.lineCap = "round";
-      m.lineJoin = "round";
-      for (const [cx, cy, rx, ry, rot] of s.ell) {
-        m.beginPath();
-        m.ellipse(cx, cy, rx, ry, rot, 0, Math.PI * 2);
-        m.fill();
+    /** 0 as the stage enters from below, 1 once it is around the middle of the screen. */
+    const progress = () => {
+      const vh = window.innerHeight;
+      return clamp01((vh * 1.02 - (canvas.getBoundingClientRect().top + H * 0.35)) / (vh * 0.55));
+    };
+    const offstage = () => -(W / 2 / unit + 38); // just out of sight on the left
+
+    /** Put the cat where the scroll position says, without walking. */
+    const snap = () => {
+      const p = reduced ? 1 : progress();
+      sitting = p >= 0.99;
+      x = lerp(offstage(), 0, p);
+      sit = sitting ? 1 : 0;
+      gait = 0;
+      facing = heading = 1;
+    };
+
+    const update = (dt: number) => {
+      const p = progress();
+      if (p >= 0.99) sitting = true;
+      else if (p < 0.9) sitting = false;
+      const target = sitting ? 0 : lerp(offstage(), 0, p);
+      const gap = target - x;
+      // Get up before walking off; walk home before sitting down.
+      const arrived = Math.abs(gap) < 0.6;
+      const wantSit = sitting && arrived && facing > 0.9 ? 1 : 0;
+      sit += Math.sign(wantSit - sit) * Math.min(Math.abs(wantSit - sit), dt / 0.55);
+      let move = 0;
+      if (sit < 0.05 && !arrived) {
+        if (Math.abs(gap) > 3) heading = Math.sign(gap);
+        const top = Math.max(150, W / unit) * dt; // never faster than about one stage a second
+        move = Math.max(-top, Math.min(top, gap * (1 - Math.exp(-dt * 7))));
+        x += move;
+        dist += Math.abs(move);
+      } else if (arrived && sitting) {
+        heading = 1;
       }
-      m.beginPath();
-      m.moveTo(s.neck[0], s.neck[1]);
-      for (let i = 2; i < s.neck.length; i += 2) m.lineTo(s.neck[i], s.neck[i + 1]);
-      m.closePath();
-      m.fill();
-      for (const [a, b, c, d, e, f] of s.ears) {
-        m.beginPath();
-        m.moveTo(a, b);
-        m.lineTo(c, d);
-        m.lineTo(e, f);
-        m.closePath();
-        m.fill();
-      }
-      for (const [x1, y1, x2, y2, w] of s.legs) {
-        m.lineWidth = w;
-        m.beginPath();
-        m.moveTo(x1, y1);
-        m.lineTo(x2, y2);
-        m.stroke();
-      }
-      const [x0, y0, qx, qy, x1, y1, tw] = s.tail;
-      m.lineWidth = tw;
-      m.beginPath();
-      m.moveTo(x0, y0);
-      m.quadraticCurveTo(qx, qy, x1, y1);
-      m.stroke();
-      // Eye: a gap in the dots.
-      m.globalCompositeOperation = "destination-out";
-      m.beginPath();
-      m.ellipse(s.eye[0], s.eye[1], 1.4, 1.1, 0, 0, Math.PI * 2);
-      m.fill();
-      m.globalCompositeOperation = "source-over";
+      const speed = Math.abs(move) / Math.max(dt, 0.001);
+      gait += (clamp01(speed / 16) - gait) * (1 - Math.exp(-dt * 10));
+      facing += Math.sign(heading - facing) * Math.min(Math.abs(heading - facing), dt / 0.14);
     };
 
     const render = (now: number) => {
-      const t = reduced ? 99 : started ? (now - started) / 1000 : 0;
-      const k = unit / cell; // cells per unit
-      // Horizontal travel: from the left edge to sitting centred.
-      const sitCentre = 52; // cat-unit x of the sitting cat's middle
-      const endX = W / 2 - sitCentre * unit;
-      const startX = Math.min(endX, -10 * unit + W * 0.04);
-      const wk = smooth(clamp01((t - ASSEMBLE) / (WALK_END - ASSEMBLE)));
-      const x = lerp(startX, endX, wk);
-      walked = (x - startX) / unit;
-      const phase = walked * 0.42;
-      const sit = smooth(clamp01((t - WALK_END + 0.15) / (SIT_END - WALK_END)));
-      const sway = Math.sin(now / 900) * 4 * (0.4 + 0.6 * sit);
-      const shape = blend(walkShape(phase, sway), sitShape(sway), sit);
-      const y = H - GROUND * unit - 1;
+      const k = unit / cell;
+      const cx = W / 2 + x * unit;
+      const flip = Math.abs(facing) < 0.12 ? 0.12 * (facing < 0 ? -1 : 1) : facing;
+      const floor = H - 3;
 
       m.setTransform(1, 0, 0, 1, 0, 0);
       m.clearRect(0, 0, cols, rows);
-      drawShape(shape, x / cell, y / cell, k);
+      m.setTransform(k * flip, 0, 0, k, cx / cell - MID * k * flip, floor / cell - GROUND * k);
+      drawCat(m, { dist, gait, sit: smooth(sit), time: reduced ? 1 : now / 1000 });
       const px = m.getImageData(0, 0, cols, rows).data;
 
       const light = document.documentElement.dataset.theme === "light";
-      const color = light ? "#4d7c0f" : "#c6f135";
       l.setTransform(dpr, 0, 0, dpr, 0, 0);
       l.clearRect(0, 0, W, H);
-      l.fillStyle = color;
-      // Light falls on the chest and face; the back stays in shadow.
-      const lx = x + (lerp(66, 58, sit) * unit);
-      const ly = y + lerp(26, 24, sit) * unit;
-      const reach = 30 * unit;
-      const x0 = Math.max(0, Math.floor(x / cell) - 2);
-      const x1 = Math.min(cols, Math.ceil((x + 100 * unit) / cell) + 2);
+      l.fillStyle = light ? "#3f6b0a" : "#c6f135";
+      const x0 = Math.max(0, Math.floor((cx - 60 * unit) / cell));
+      const x1 = Math.min(cols, Math.ceil((cx + 60 * unit) / cell));
       for (let gy = 0; gy < rows; gy++) {
         for (let gx = x0; gx < x1; gx++) {
-          const a = px[(gy * cols + gx) * 4 + 3];
-          if (a < 40) continue;
-          const cx = (gx + 0.5) * cell;
-          const cy = (gy + 0.5) * cell;
-          const d = Math.hypot(cx - lx, cy - ly) / reach;
-          const lum = 0.28 + 0.72 * Math.exp(-d * d * 1.6);
-          // Stable stipple keyed to the cat's own coordinates, so it travels with the cat.
-          const n = hash(Math.round((cx - x) / cell), gy);
-          if (n > lum * 1.15 + 0.1) continue;
-          // Assembly: each dot flies in from a scattered start.
-          let dx = cx;
-          let dy = cy;
-          const delay = hash(gx * 0.37, gy * 1.91) * 0.45;
-          const p = clamp01((t - delay) / 0.5);
-          if (p < 1) {
-            const e = 1 - Math.pow(1 - p, 3);
-            const sx = hash(gy, gx) * W;
-            const sy = hash(gx + 9, gy + 3) * H;
-            dx = lerp(sx, cx, e);
-            dy = lerp(sy, cy, e);
-          }
-          l.globalAlpha = (0.35 + 0.65 * lum) * (a / 255) * Math.min(1, p * 1.5);
+          const i = (gy * cols + gx) * 4;
+          const a = px[i + 3];
+          if (a < 90) continue;
+          // On a light page dim dots wash out, so keep them darker and larger.
+          const lum = light ? 0.4 + 0.6 * (px[i] / 255) : px[i] / 255;
+          const px0 = (gx + 0.5) * cell;
+          // Fade in at the edge of the stage instead of being cut off.
+          l.globalAlpha = (0.3 + 0.7 * lum) * (a / 255) * clamp01(px0 / (W * 0.08));
           l.beginPath();
-          l.arc(dx, dy, cell * (0.26 + 0.14 * lum), 0, Math.PI * 2);
+          l.arc(px0, (gy + 0.5) * cell, cell * (0.2 + 0.27 * lum), 0, Math.PI * 2);
           l.fill();
         }
+      }
+      // The ledge it walks along, fading out towards both sides.
+      for (let gx = 0; gx < cols; gx += 2) {
+        const u = Math.abs((gx + 0.5) * cell - W / 2) / (W / 2);
+        l.globalAlpha = 0.4 * (1 - u * u);
+        l.beginPath();
+        l.arc((gx + 0.5) * cell, H - 1.5, 1, 0, Math.PI * 2);
+        l.fill();
       }
       l.globalAlpha = 1;
 
@@ -255,7 +331,7 @@ export function DotCat({ className = "" }: { className?: string }) {
       if (!light) {
         ctx.save();
         ctx.shadowBlur = cell * 3 * dpr;
-        ctx.shadowColor = "rgba(198,241,53,0.7)";
+        ctx.shadowColor = "rgba(198,241,53,0.55)";
         ctx.drawImage(layer, 0, 0);
         ctx.restore();
       }
@@ -263,28 +339,36 @@ export function DotCat({ className = "" }: { className?: string }) {
     };
 
     const loop = (now: number) => {
+      update(Math.min(0.05, Math.max(0, (now - prev) / 1000)));
+      prev = now;
       render(now);
       raf = visible ? requestAnimationFrame(loop) : 0;
     };
 
-    if (resize()) render(performance.now());
     const ro = new ResizeObserver(() => {
-      if (resize()) render(performance.now());
+      if (!resize()) return;
+      snap();
+      render(performance.now());
     });
     ro.observe(canvas);
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting;
-        if (visible && !started) started = performance.now();
-        if (visible && !raf && !reduced) raf = requestAnimationFrame(loop);
-      },
-      { threshold: 0.4 },
-    );
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (!visible || raf || reduced) return;
+      snap();
+      prev = performance.now();
+      raf = requestAnimationFrame(loop);
+    });
     io.observe(canvas);
+    // With reduced motion the cat is a still picture; only the theme can change it.
+    const mo = new MutationObserver(() => {
+      if (reduced && W) render(performance.now());
+    });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
+      mo.disconnect();
     };
   }, []);
 

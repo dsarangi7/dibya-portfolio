@@ -4,7 +4,7 @@ import { BookingPanel } from "@/app/components/booking-panel";
 
 const title = "Let's hangout";
 const description =
-  "Book a one-to-one session: a working session on SaaS and analytics tools for battery and energy companies, or mentoring for a career in energy and AI.";
+  "Book a one-to-one session: a working session on SaaS and analytics tools for battery and energy companies, or mentoring for PhD students and researchers moving into industry.";
 
 export const metadata: Metadata = {
   title: `${title} | Dibya Jyoti Sarangi`,

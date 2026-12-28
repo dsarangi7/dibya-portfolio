@@ -35,7 +35,7 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const mix = (a: Pose, b: Pose, t: number) => a.map((v, i) => lerp(v, b[i], t));
 const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
 
-/** Figure state at time t (seconds) in a 10.5 s loop. Returns feet x/y, pose, bar dip. */
+/** Figure state at storyboard time t (0–10.5). Returns feet x/y, pose, bar dip. */
 function frame(t: number): { x: number; y: number; pose: Pose; dip: number } {
   const red = FLOOR[0];
   const hangFeet = screens[1] + 1 + 16; // hands on the top edge of amber
@@ -83,7 +83,15 @@ function frame(t: number): { x: number; y: number; pose: Pose; dip: number } {
   if (t < 7.95) return { x: 0, y: red, pose: mix(P.crouch, P.stand, smooth(seg(7.6, 7.95))), dip: 0 };
   return { x: 0, y: red, pose: P.stand, dip: 0 };
 }
-const LOOP = 10.5;
+
+// The storyboard plays 1.5x fast, and the waiting is cut to one wave, so the
+// whole trip (red, amber, green, back to red) is seen within a few seconds.
+const SPEED = 1.5;
+const JUMP_FROM = 2.7; // storyboard time just before he crouches
+const JUMP_TO = 7.95; // back on his feet in the red lamp
+const TRIP = (JUMP_TO - JUMP_FROM) / SPEED; // 3.5 s
+const LOOP = TRIP + 1.1;
+const storyboard = (t: number) => (t < TRIP ? JUMP_FROM + t * SPEED : 1.2 + (t - TRIP));
 
 export function SignalWalker({ className = "" }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -113,7 +121,8 @@ export function SignalWalker({ className = "" }: { className?: string }) {
     let dpr = 1;
     let start = performance.now();
     let raf = 0;
-    let visible = true;
+    let visible = false;
+    let playing = false; // set once enough of the signal is on screen
 
     const rr = (c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) => {
       c.beginPath();
@@ -296,7 +305,7 @@ export function SignalWalker({ className = "" }: { className?: string }) {
     };
 
     const render = (now: number) => {
-      const t = reduced ? 0 : ((now - start) / 1000) % LOOP;
+      const t = reduced ? 0 : storyboard(((now - start) / 1000) % LOOP);
       const f = frame(t);
       drawFigure(f.x, f.y, f.pose);
       const px = g.getImageData(0, 0, S, COL_H).data;
@@ -377,12 +386,19 @@ export function SignalWalker({ className = "" }: { className?: string }) {
       if (resize()) render(performance.now());
     });
     ro.observe(canvas);
-    const io = new IntersectionObserver(([entry]) => {
-      const was = visible;
-      visible = entry.isIntersecting;
-      if (visible && !was) start = performance.now(); // start from the pause each time it comes into view
-      if (visible && !raf && !reduced) raf = requestAnimationFrame(loop);
-    });
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (!visible) playing = false;
+        // Start the trip when half the signal can be seen, so the first jump isn't missed.
+        if (!playing && entry.intersectionRatio >= 0.5) {
+          playing = true;
+          start = performance.now();
+        }
+        if (playing && !raf && !reduced) raf = requestAnimationFrame(loop);
+      },
+      { threshold: [0, 0.5] },
+    );
     io.observe(canvas);
 
     return () => {
